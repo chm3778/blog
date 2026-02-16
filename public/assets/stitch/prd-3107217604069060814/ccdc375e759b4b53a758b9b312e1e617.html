@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>跋：技术之谈 - The Vintage Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&amp;family=Noto+Serif+SC:wght@200;300;400;500;700&amp;family=Ma+Shan+Zheng&amp;family=ZCOOL+XiaoWei&amp;family=Fira+Code:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8C3F3F", // Muted Ink Red / Cinnabar
+                        "background-light": "#F5F2EB", // Rice Paper
+                        "background-dark": "#1c1e14",
+                        "surface": "#EBE8DF",
+                        "ink": "#2C2C2C", // Soft Ink Black
+                        "ink-light": "#595959",
+                        "gold": "#BFAFA3", // Muted Gold/Bronze
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif SC", "serif"],
+                        "artistic": ["Ma Shan Zheng", "cursive"],
+                        "classic": ["ZCOOL XiaoWei", "serif"],
+                        "code": ["Fira Code", "monospace"],
+                    },
+                    backgroundImage: {
+                        'paper-texture': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .paper-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+        .binary-watermark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
+            justify-content: center;
+            opacity: 0.03;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.5rem;
+            line-height: 2rem;
+            color: #2C2C2C;
+            user-select: none;
+            word-break: break-all;
+        }
+        .seal-stamp {
+            width: 3rem;
+            height: 3rem;
+            background-color: #8C3F3F;
+            color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5rem;
+            box-shadow: 0 0 0 2px #F5F2EB, 0 0 0 4px #8C3F3F; 
+        }
+        .tech-item {
+            position: relative;
+        }
+        .tech-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-ink antialiased min-h-screen flex flex-col relative overflow-x-hidden font-display">
+<div class="paper-grain"></div>
+<div class="binary-watermark">
+    01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100 
+    01100011 01101111 01100100 01100101 00100000 01101001 01110011 00100000 01110000 01101111 01100101 01110100 01110010 01111001
+    10101010 11001100 00110011 11110000 10101010 11001100 00110011 11110000
+    01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100 
+    01100011 01101111 01100100 01100101 00100000 01101001 01110011 00100000 01110000 01101111 01100101 01110100 01110010 01111001
+    10101010 11001100 00110011 11110000 10101010 11001100 00110011 11110000
+    01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100 
+    01100011 01101111 01100100 01100101 00100000 01101001 01110011 00100000 01110000 01101111 01100101 01110100 01110010 01111001
+    10101010 11001100 00110011 11110000 10101010 11001100 00110011 11110000
+    01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100 
+    01100011 01101111 01100100 01100101 00100000 01101001 01110011 00100000 01110000 01101111 01100101 01110100 01110010 01111001
+    10101010 11001100 00110011 11110000 10101010 11001100 00110011 11110000
+</div>
+<nav class="relative z-40 w-full px-8 py-8 flex justify-between items-center opacity-80 hover:opacity-100 transition-opacity">
+<a class="text-ink hover:text-primary transition-colors duration-300" href="#">
+<span class="font-classic text-xl tracking-widest">藏经阁</span>
+</a>
+<div class="hidden md:flex gap-12 font-display text-sm tracking-[0.2em] text-ink-light">
+<a class="hover:text-primary transition-colors" href="#">首页</a>
+<a class="hover:text-primary transition-colors" href="#">阅览</a>
+<a class="hover:text-primary transition-colors" href="#">档案</a>
+<a class="text-primary font-medium border-b border-primary/30 pb-1" href="#">关于</a>
+</div>
+<a class="text-ink hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined text-2xl font-light">menu</span>
+</a>
+</nav>
+<main class="relative z-10 flex-grow flex flex-col items-center justify-center py-12 px-4 md:px-0">
+<div class="max-w-3xl w-full flex flex-col items-center text-center space-y-12">
+<div class="space-y-4">
+<div class="w-px h-16 bg-gradient-to-b from-transparent via-ink/20 to-transparent mx-auto mb-6"></div>
+<h1 class="font-display text-4xl md:text-5xl font-light text-ink tracking-[0.15em] leading-relaxed">
+                    跋：技术之谈
+                </h1>
+<p class="font-code text-xs md:text-sm text-ink-light tracking-wider mt-2 opacity-80">&lt;Developer Profile /&gt;</p>
+</div>
+<div class="relative group my-8">
+<div class="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border border-ink/10 shadow-xl ring-4 ring-surface bg-background-light">
+<img alt="Portrait of the author in monochrome" class="w-full h-full object-cover filter grayscale sepia-[0.2] contrast-[0.9] hover:grayscale-0 transition-all duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlMsHJaPK0W3vC4FtKIar6UiNePmSw366G3fvKGB4RFnrwjwRjt_pvv9Z3Zoqw_-2n3qaD44zX6DqEa-2vxGoKarzhIwPFNrtNA44nJ6O7WNslqV-gYwkv7tuS7D5PrmVOlBcHjl6MJqlGqu9vbJTcu0Mvb_FeP2YNkZ-HvX536T97FDSudIk5UWAWfDhXeQERzXaiAflhXwfAowUsyZxS5NElQnEwt9oKhGoJqn0gxxxOOh2o-G5L_VluHonn1qsjkgHRGkdJ24U"/>
+</div>
+<a class="absolute -bottom-2 -right-2 seal-stamp rotate-12 transform shadow-md group-hover:rotate-0 transition-transform duration-500 hover:scale-110 cursor-pointer" href="#" title="GitHub Profile">
+<svg class="w-8 h-8 fill-current" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.42-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+</a>
+</div>
+<div class="prose prose-lg font-display text-ink/80 leading-loose tracking-wide max-w-xl mx-auto text-justify md:text-center relative z-10">
+<p class="mb-6">
+                    在这个充满0与1的数字荒原中，我试图用逻辑构建诗意。代码不仅是功能的堆砌，更是思维的建筑学。如同古人推敲平仄，我在算法的复杂度中寻找平衡之美。
+                </p>
+<p class="mb-8">
+                    不论是前端的交互细节，还是后端的架构设计，皆旨在创造一个不仅高效运行，更具人文关怀的虚拟空间。屏幕背后，是理性的光辉与感性的余温。
+                </p>
+<div class="flex justify-center my-8">
+<span class="text-gold tracking-[1em] text-xs opacity-60 font-code">///</span>
+</div>
+</div>
+<div class="w-full max-w-2xl mx-auto border border-ink/10 bg-background-light/50 p-8 backdrop-blur-sm relative mb-8">
+<div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-background-light px-4">
+<span class="font-classic text-lg text-primary tracking-widest">技艺目录</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4 text-center font-display text-sm tracking-widest text-ink-light pt-2">
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Language</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">JavaScript</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Language</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">Rust</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Framework</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">React</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Style</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">Tailwind</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Server</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">Node.js</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Database</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">PostgreSQL</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Tools</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">Docker</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="font-code text-xs text-gold uppercase opacity-70">Typesetting</span>
+<span class="text-ink border-b border-dashed border-ink/30 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">LaTeX</span>
+</div>
+</div>
+</div>
+<div class="w-full border-t border-b border-ink/5 py-8 mt-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center font-display text-sm tracking-widest text-ink-light">
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-primary/70 font-light text-2xl group-hover:scale-110 transition-transform">terminal</span>
+<span class="text-xs uppercase text-gold">工程 Engineering</span>
+<span class="text-ink group-hover:text-primary transition-colors">Full Stack Dev</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer border-l-0 md:border-l border-r-0 md:border-r border-ink/5 px-4">
+<span class="material-symbols-outlined text-primary/70 font-light text-2xl group-hover:scale-110 transition-transform">pin_drop</span>  
+<span class="text-xs uppercase text-gold">坐标 Location</span>
+<span class="text-ink group-hover:text-primary transition-colors">西安，中国</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-primary/70 font-light text-2xl group-hover:scale-110 transition-transform">alternate_email</span>
+<span class="text-xs uppercase text-gold">联络 Contact</span>
+<span class="text-ink group-hover:text-primary transition-colors">dev@vintagegallery.cn</span>
+</div>
+</div>
+</div>
+<div class="pt-8 pb-16 flex flex-col items-center space-y-4">
+<div class="font-artistic text-4xl text-ink transform -rotate-2 opacity-90">
+                    范德米尔
+                </div>
+<div class="text-xs font-code text-gold tracking-[0.1em] uppercase">
+                    Arthur_Vandermeer
+                </div>
+</div>
+</div>
+</main>
+<footer class="relative z-10 w-full py-6 text-center border-t border-ink/5">
+<p class="font-display text-xs text-ink/40 tracking-widest">
+            © 二零二四 藏经阁 · <span class="font-code opacity-70">Code is Poetry</span>
+</p>
+</footer>
+
+</body></html>

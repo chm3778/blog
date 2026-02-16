@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>扉页：标准亮色</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Noto+Serif+SC:wght@300;400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: "#F4F1EA",
+                        primary: "#2C2C2C", // Dark Ink for readability
+                        "scholar-red": "#A63B2D", // Accent: Seal
+                        bronze: "#8C7B66", // Accent: Lines
+                        secondary: "#595959", // Muted text
+                        surface: "#EAE7DD", // Slightly darker parchment for cards
+                        "code-bg": "#E6E4DC", // Light gray vintage terminal
+                        stroke: "#8C7B66", // Bronze for borders
+                    },
+                    fontFamily: {
+                        serif: ["'Noto Serif SC'", "serif"], // Source Han Serif equivalent
+                        sans: ["'Noto Sans SC'", "sans-serif"], // Source Han Sans equivalent
+                        mono: ["'JetBrains Mono'", "monospace"],
+                    },
+                    spacing: {
+                        '10': '40px', // Unified 40px margin
+                    },
+                    letterSpacing: {
+                        'chinese-wide': '0.05em',
+                        'chinese-widest': '0.15em',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F4F1EA;
+            color: #2C2C2C;
+        }
+        .writing-vertical-rl {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .seal-button {
+            background-color: #A63B2D;
+            color: #F4F1EA;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .seal-button:hover {
+            background-color: #8a2f23;
+            box-shadow: 0 4px 12px rgba(166, 59, 45, 0.2);
+        }
+        .gallery-frame {
+            border: 1px solid #8C7B66;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .gallery-frame::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid rgba(140, 123, 102, 0.3);
+            pointer-events: none;
+        }
+        .gallery-frame:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(140, 123, 102, 0.15);
+            border-color: #A63B2D;
+        }
+        .gallery-frame:hover::after {
+            border-color: rgba(166, 59, 45, 0.3);
+        }
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+            opacity: 0.6;
+            pointer-events: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 50;
+        }
+        .code-block {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #E6E4DC;
+            border-left: 3px solid #8C7B66;
+            padding: 1.5rem;
+            font-size: 0.875rem;
+            color: #4a4a4a;
+            position: relative;
+        }
+        .code-block::before {
+            content: 'Terminal';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #8C7B66;
+            color: #F4F1EA;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            font-family: 'Noto Sans SC', sans-serif;
+        }.grid-asymmetric {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
+        }
+    </style>
+</head>
+<body class="bg-parchment text-primary min-h-screen font-sans antialiased selection:bg-scholar-red selection:text-white">
+<div class="paper-texture"></div>
+<header class="sticky top-0 z-40 w-full bg-parchment/95 backdrop-blur-sm border-b border-bronze/30 transition-all duration-300">
+<div class="max-w-[1400px] mx-auto px-10 py-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-8">
+<a class="group flex items-center gap-3" href="#">
+<div class="w-8 h-8 bg-scholar-red flex items-center justify-center text-parchment rounded-sm shadow-sm">
+<span class="font-serif font-bold text-lg leading-none">文</span>
+</div>
+<div class="flex flex-col">
+<span class="font-serif font-bold text-xl tracking-widest text-primary leading-none group-hover:text-scholar-red transition-colors">文人<span class="text-scholar-red">·</span>赛博</span>
+<span class="text-[9px] font-sans uppercase tracking-[0.2em] text-bronze mt-1">Cyber Literati</span>
+</div>
+</a>
+</div>
+<nav class="hidden md:flex gap-10 items-center">
+<a class="font-serif text-base font-medium tracking-chinese-wide text-secondary hover:text-scholar-red transition-colors relative group py-2" href="#">
+                    首页
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-bronze transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-serif text-base font-medium tracking-chinese-wide text-secondary hover:text-scholar-red transition-colors relative group py-2" href="#">
+                    技术
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-bronze transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-serif text-base font-medium tracking-chinese-wide text-secondary hover:text-scholar-red transition-colors relative group py-2" href="#">
+                    随笔
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-bronze transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-serif text-base font-medium tracking-chinese-wide text-secondary hover:text-scholar-red transition-colors relative group py-2" href="#">
+                    关于
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-bronze transition-all duration-300 group-hover:w-full"></span>
+</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center gap-2 border-l border-bronze/30 pl-6">
+<button class="text-bronze hover:text-scholar-red transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="text-bronze hover:text-scholar-red transition-colors">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="relative z-10 max-w-[1400px] mx-auto px-10 py-10">
+<section class="mb-20 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+<div class="md:col-span-5 flex flex-col justify-center space-y-8">
+<div class="inline-flex items-center gap-3">
+<span class="h-[1px] w-8 bg-bronze"></span>
+<span class="font-sans text-xs font-bold tracking-widest text-bronze uppercase">Featured Article</span>
+</div>
+<h1 class="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-primary leading-[1.2] tracking-tight">
+                代码里的<br/>
+<span class="text-scholar-red italic">水墨留白</span>
+</h1>
+<p class="font-sans text-lg text-secondary leading-relaxed max-w-md border-l-2 border-bronze/20 pl-6">
+                探讨现代软件工程中的极简主义美学，以及如何用代码构建具有东方神韵的数字体验。
+            </p>
+<div class="pt-4">
+<button class="seal-button px-8 py-3 font-serif text-sm font-bold tracking-widest flex items-center gap-2">
+                    阅读全文 <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="md:col-span-7 relative">
+<div class="aspect-[16/9] bg-surface gallery-frame overflow-hidden relative">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[2s] hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSVL-5RC7MGBWmU4tXey42TxHqrD0i3SZasWh7R6H0EWiwpLpK3z8E3BElsr12ObF7hHLu7VpTJomyDTmh_QSsh4y8itp66ybrvC82W3a9ysaw-8Ozysmf-UpXp2oxmzIFBewOElUPaq7KAd4oXbV0Gw9r3QGVJMk2XOvDqG4vteNdKKJOglvCs0NSNDEfj6O-wS3quz5oqD5mxfigJzocM736Wey2mA8JwBguRj-rY4KLkB2rXteyJdEl2BVqRLOYcPSip8MmLuw');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-parchment/20 to-transparent"></div>
+</div>
+<div class="absolute -bottom-6 -left-6 w-24 h-24 border border-bronze/40 -z-10"></div>
+<div class="absolute -top-6 -right-6 w-24 h-24 bg-bronze/5 -z-10"></div>
+</div>
+</section>
+<section>
+<div class="flex items-end justify-between mb-12 border-b border-bronze/30 pb-4">
+<h2 class="font-serif font-bold text-3xl text-primary tracking-chinese-wide">近期发布</h2>
+<div class="flex gap-4 font-sans text-sm text-secondary">
+<a class="text-scholar-red font-bold border-b border-scholar-red pb-1" href="#">全部</a>
+<a class="hover:text-primary transition-colors pb-1" href="#">工程</a>
+<a class="hover:text-primary transition-colors pb-1" href="#">设计</a>
+<a class="hover:text-primary transition-colors pb-1" href="#">随想</a>
+</div>
+</div>
+<div class="grid-asymmetric">
+<div class="col-span-12 md:col-span-8 flex flex-col gap-6">
+<article class="group cursor-pointer mb-16">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="relative overflow-hidden gallery-frame aspect-[4/3] bg-surface">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdwgfQnHTzkI0ti32PyEVYBgImkhky8pEpccdSCI3CvRlJ1p2dL2D6bo_4Lith9G54KTrUfbqP_8TVjG4OXQatGDpRgLzfAEPFdu2Uo2qpsA5wvPmXXVtCnOnGqzX53iU8kXu0S6PSC8sa9DmzG4JBm6yggho3ZG1-WohyktxJEjBeiyLYhHv-oV8uZwOFCQLa-hJ1OPD5pCD3oo_djfvcn7-VoZZw6p8O1UD7tVL-7jVBO0fHck3poIkJ8TovaMRHbuHuYqI4qmI');"></div>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-3 text-bronze text-xs font-sans tracking-widest">
+<span>2024.03.15</span>
+<span class="w-1 h-1 rounded-full bg-bronze"></span>
+<span>架构设计</span>
+</div>
+<h3 class="font-serif font-bold text-2xl text-primary mb-4 group-hover:text-scholar-red transition-colors">
+                                寂静的架构学
+                            </h3>
+<p class="font-sans text-secondary leading-relaxed mb-6 line-clamp-3">
+                                在微服务的喧嚣中寻找单体应用的宁静。关于系统设计的垂直性研究，以及代码在服务器间回响的节奏。
+                            </p>
+<div class="code-block mt-2 shadow-sm">
+<span class="text-blue-700">func</span> <span class="text-yellow-700">Silence</span>() {
+    <span class="text-green-700">// Return to simplicity</span>
+    return <span class="text-purple-700">nil</span>
+}
+                            </div>
+</div>
+</div>
+</article>
+<article class="group cursor-pointer">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="flex flex-col justify-center order-2 md:order-1">
+<div class="flex items-center gap-3 mb-3 text-bronze text-xs font-sans tracking-widest">
+<span>2024.03.02</span>
+<span class="w-1 h-1 rounded-full bg-bronze"></span>
+<span>前端美学</span>
+</div>
+<h3 class="font-serif font-bold text-2xl text-primary mb-4 group-hover:text-scholar-red transition-colors">
+                                CSS 中的写意
+                            </h3>
+<p class="font-sans text-secondary leading-relaxed mb-6 line-clamp-3">
+                                当我们用 CSS 绘制界面时，不仅仅是在填充像素，更是在数字画布上进行留白与构图。
+                            </p>
+<div class="flex items-center gap-2 text-scholar-red font-sans text-sm font-medium mt-2">
+<span>阅读更多</span>
+<span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_right_alt</span>
+</div>
+</div>
+<div class="relative overflow-hidden gallery-frame aspect-[4/3] bg-surface order-1 md:order-2">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBETuCSiriKXf5dPf9qtaeBXyHTRPeOc5gCx1JRj9zpqkviLFw11QY_T8-NuVs_osmJUzG04Ijoxh-o8Egq8xjXxzo47c2pJZZzHXWCdY1k8b1UGi_7I1SFE_lnijuKRg7bWuMZ9uwlD9Izst0qFeo2ZtjwkbDozNWF8Gt-JiGMRO2Jq6uCug7ZDS4cO2qHkmdq1EIgq2As0nyeJgs02yW1WXYKpkNU6Uzhj48phuH4F1Jug-enD8KkDnPIrgTtYZUOBdjFaLme0Vw');"></div>
+</div>
+</div>
+</article>
+</div>
+<div class="col-span-12 md:col-span-4 flex flex-col gap-10 border-l border-bronze/20 md:pl-10">
+<div class="bg-surface/50 p-6 border border-bronze/20">
+<h4 class="font-serif font-bold text-lg text-primary mb-4 border-b border-bronze/20 pb-2">公告</h4>
+<p class="font-sans text-sm text-secondary leading-relaxed mb-4">
+                        本站即将迁移至新的渲染引擎。在此期间，部分旧文章可能会出现排版异常，敬请谅解。
+                    </p>
+<div class="text-right">
+<span class="font-serif text-xs text-scholar-red">站长 · 谨启</span>
+</div>
+</div>
+<article class="group cursor-pointer">
+<div class="relative overflow-hidden gallery-frame aspect-square mb-4 bg-surface">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCU9vzoH18mTeKkx8WBD2d5ry5lZVRGhr3KF9eJfVmJPmJL6vmA09GRXB6uZDp8n6jHE1Ge1zS2aPWYkAVljjpc6HDWnySBFrKFddaowO3kfQ-56govWrbCaB3JVgN4n47ry5QHXa5qzXybUqeaIeMVSC4p2jhDWH_gYeBfRJk-R2GK1J6FCqektjxW2NZIzLTZMlUsILZvz2eAOWzItkM13g-3FBOTT5Wc8x0iAqgyqOFovG8s17WaiRyaikQrtoI7lSP39HGdIUY');"></div>
+</div>
+<div class="mt-3">
+<span class="text-bronze text-xs font-sans tracking-widest block mb-1">2024.02.28</span>
+<h3 class="font-serif font-bold text-lg text-primary group-hover:text-scholar-red transition-colors">
+                            植物的低语与算法
+                        </h3>
+</div>
+</article>
+<article class="group cursor-pointer">
+<div class="relative overflow-hidden gallery-frame aspect-[3/2] mb-4 bg-surface">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVNYdIZgRNeVaAlrXrj7oKjDuIAf3daSG0tSbe20ooQ2wY-Q2V77G1IT9AwHvKTUAjAngRPdD9ltca4oRI0IOIq2Lj0SAPZKrg5LPMGi5EdrFFBcKuCcJo6UdkyZ_JlqCCKfC7apajhzENtjL6vSB9cUhrDjOF9U8aLDkObVEWl1K3YQ8XNoAdiFzRUhmDrALaD45f5zphdJsUtpG1CfQgD73jJCNPAaOz_woApQCb_rlvMJKW-iM_S9lNpRVzTDtFdQNoP-nEe3A');"></div>
+</div>
+<div class="mt-3">
+<span class="text-bronze text-xs font-sans tracking-widest block mb-1">2024.02.15</span>
+<h3 class="font-serif font-bold text-lg text-primary group-hover:text-scholar-red transition-colors">
+                            机械键盘的触感记忆
+                        </h3>
+</div>
+</article>
+<div class="py-10 flex justify-center">
+<div class="flex flex-row-reverse gap-4 h-64 border-r border-bronze/30 pr-6">
+<p class="writing-vertical-rl font-serif text-xl text-primary tracking-[0.2em] leading-loose">
+                            代码如诗，<br/>逻辑为骨。
+                        </p>
+<p class="writing-vertical-rl font-sans text-xs text-bronze tracking-widest mt-12">
+                             — 佚名 · 程序员
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="mt-32 pt-16 border-t border-bronze/30">
+<div class="grid md:grid-cols-2 gap-16">
+<div>
+<h2 class="font-serif font-bold text-2xl text-primary mb-6 flex items-center gap-3">
+<span class="w-2 h-8 bg-scholar-red"></span>
+                    订阅通讯
+                </h2>
+<p class="font-sans text-secondary mb-8 max-w-sm leading-relaxed">
+                    定期收到关于技术、设计与东方美学的深度思考。无垃圾邮件，只有纯粹的文字。
+                </p>
+<div class="flex w-full max-w-md border-b border-primary p-1 bg-transparent">
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-sans text-primary placeholder:text-secondary/50 px-2 py-2" placeholder="您的电子信箱..." type="email"/>
+<button class="text-scholar-red font-serif font-bold tracking-widest px-4 hover:bg-surface transition-colors uppercase text-sm">
+                        Subscribe
+                    </button>
+</div>
+</div>
+<div class="flex flex-col justify-between items-start md:items-end text-right">
+<div class="flex gap-6 mb-8 md:mb-0">
+<a class="w-10 h-10 border border-bronze/30 flex items-center justify-center text-bronze hover:border-scholar-red hover:text-scholar-red transition-all rounded-sm" href="#">
+<span class="font-mono font-bold">GH</span>
+</a>
+<a class="w-10 h-10 border border-bronze/30 flex items-center justify-center text-bronze hover:border-scholar-red hover:text-scholar-red transition-all rounded-sm" href="#">
+<span class="font-mono font-bold">X</span>
+</a>
+<a class="w-10 h-10 border border-bronze/30 flex items-center justify-center text-bronze hover:border-scholar-red hover:text-scholar-red transition-all rounded-sm" href="#">
+<span class="font-mono font-bold">RSS</span>
+</a>
+</div>
+<div class="text-secondary/60 text-xs font-sans">
+<p class="mb-2">© 2024 Cyber Literati. All rights reserved.</p>
+<p>Designed with <span class="text-scholar-red">♥</span> &amp; Code.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

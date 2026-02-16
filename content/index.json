@@ -1,0 +1,25 @@
+{
+  "hero": {
+    "label": "Featured Article",
+    "titleLine1": "代码里的",
+    "titleHighlight": "水墨留白",
+    "subtitle": "探讨现代软件工程中的审美主义关怀，以及如何用代码构建具有东方诗性的数字空间。",
+    "cta": "阅读全文"
+  },
+  "recentPosts": {
+    "title": "近期发布",
+    "allLink": "全部",
+    "readMore": "阅读更多"
+  },
+  "announcement": {
+    "title": "公告",
+    "content": "这里记录近期的更新节奏、专题重构，以及正在撰写中的技术手札。"
+  },
+  "decorativeText": "代码为舟",
+  "projectsSection": {
+    "title": "Selected Projects",
+    "readMore": "READ MORE"
+  },
+  "copyright": "Cyber Literati · All rights reserved.",
+  "domain": "www.vintagegallery.cn"
+}

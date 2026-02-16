@@ -1,0 +1,35 @@
+{
+  "nav": [
+    { "href": "/", "label": "首页", "labelEn": "HOME", "key": "home" },
+    { "href": "/projects", "label": "廊览", "labelEn": "WORK", "key": "projects" },
+    { "href": "/archive", "label": "档案", "labelEn": "ARCHIVE", "key": "archive" },
+    { "href": "/about", "label": "关于", "labelEn": "ABOUT", "key": "about" }
+  ],
+  "brand": {
+    "literary": { "mark": "文", "title": "文人·赛博", "subtitle": "Cyber Literati" },
+    "tech": { "title": ":: System.Log" },
+    "minimal": { "title": "藏经阁" }
+  },
+  "footer": {
+    "brandName": "古韵·画廊",
+    "slogan": "在比特与像素之间，寻找失落的东方美学。",
+    "navTitle": "导览",
+    "tagTitle": "热门标签",
+    "copyright": "古韵画廊 · Code is Poetry",
+    "builtWith": "Built with Astro · Styled with Tailwind"
+  },
+  "defaultDescription": "古韵画廊 — 在比特与像素之间，寻找失落的东方美学",
+  "titleSuffix": "古韵画廊",
+  "article": {
+    "tocTitle": "目录",
+    "authorInitial": "林",
+    "authorName": "林 远山",
+    "authorBio": "全栈工程师，数字时代的游吟诗人",
+    "copyright": "古韵画廊",
+    "slogan": "Code is Poetry"
+  },
+  "projectsPage": {
+    "heading": "廊桥 · 工程",
+    "subtitle": "Open source contributions and experiments in computational geometry."
+  }
+}

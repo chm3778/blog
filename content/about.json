@@ -1,0 +1,28 @@
+{
+  "pageTitle": "跋：技术之谈",
+  "pageSubtitle": "<Developer Profile />",
+  "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuBlMsHJaPK0W3vC4FtKIar6UiNePmSw366G3fvKGB4RFnrwjwRjt_pvv9Z3Zoqw_-2n3qaD44zX6DqEa-2vxGoKarzhIwPFNrtNA44nJ6O7WNslqV-gYwkv7tuS7D5PrmVOlBcHjl6MJqlGqu9vbJTcu0Mvb_FeP2YNkZ-HvX536T97FDSudIk5UWAWfDhXeQERzXaiAflhXwfAowUsyZxS5NElQnEwt9oKhGoJqn0gxxxOOh2o-G5L_VluHonn1qsjkgHRGkdJ24U",
+  "bio": [
+    "在这个充满0与1的数字荒原中，我试图用逻辑构建诗意。代码不仅是功能的堆砌，更是思维的建筑学。如同古人推敲平仄，我在算法的复杂度中寻找平衡之美。",
+    "不论是前端的交互细节，还是后端的架构设计，皆旨在创造一个不仅高效运行，更具人文关怀的虚拟空间。屏幕背后，是理性的光辉与感性的余温。"
+  ],
+  "techSectionTitle": "技艺目录",
+  "techItems": [
+    { "label": "Language", "value": "JavaScript" },
+    { "label": "Language", "value": "Rust" },
+    { "label": "Framework", "value": "React" },
+    { "label": "Style", "value": "Tailwind" },
+    { "label": "Server", "value": "Node.js" },
+    { "label": "Database", "value": "PostgreSQL" },
+    { "label": "Tools", "value": "Docker" },
+    { "label": "Typesetting", "value": "LaTeX" }
+  ],
+  "infoItems": [
+    { "icon": "Code2", "title": "ENGINEERING", "value": "Full Stack Dev" },
+    { "icon": "Globe", "title": "LOCATION", "value": "杭州，中国" },
+    { "icon": "Search", "title": "CONTACT", "value": "dev@vintagegallery.cn" }
+  ],
+  "authorName": "范德米尔",
+  "authorNameEn": "ARTHUR_VANDERMEER",
+  "copyright": "古韵画廊 · Code is Poetry"
+}

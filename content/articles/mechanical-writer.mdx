@@ -1,0 +1,42 @@
+---
+title: "机械写作者：后端服务的冥想"
+description: "在屏幕出现之前，只有机械打字机的敲击声与叮当声。这是对思想触感阻力的一首颂歌。"
+date: 2024-08-22
+tags: ["Node.js", "数据库", "API设计"]
+featured: false
+---
+
+每一次键盘敲击，都是一个请求被发送到服务器端的隐喻。在 HTTP 协议的世界里，客户端与服务器的对话就像一场精心编排的舞蹈——请求与响应，问与答，一来一回。
+
+## 数据的河流
+
+数据库不仅仅是存储数据的仓库，它更像一条河流。数据在其中流淌、汇聚、分叉：
+
+```typescript
+async function getArticleStream(category: string) {
+  const pipeline = [
+    { $match: { category, published: true } },
+    { $sort: { createdAt: -1 } },
+    {
+      $project: {
+        title: 1,
+        excerpt: { $substrBytes: ["$content", 0, 200] },
+        metadata: { readTime: 1, tags: 1 },
+      },
+    },
+  ];
+
+  return db.collection("articles").aggregate(pipeline);
+}
+```
+
+## API 的礼仪
+
+好的 API 设计如同一封得体的书信。它应该：
+
+- **清晰** — 端点命名一目了然
+- **一致** — 遵循统一的约定
+- **优雅** — 错误处理从容不迫
+- **节制** — 不返回多余的数据
+
+> 写代码如同写作：最重要的不是你写了什么，而是你选择不写什么。

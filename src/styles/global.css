@@ -1,0 +1,506 @@
+@import "tailwindcss";
+@import "./uikit-tokens.css";
+@import "./uikit-components.css";
+
+@layer base {
+  html {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  :where(a, button, input, textarea, select, [role="button"]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(color-mix(in oklch, var(--text-muted), transparent 92%) 0.5px, transparent 0.5px),
+    radial-gradient(color-mix(in oklch, var(--text-muted), transparent 92%) 0.5px, var(--surface) 0.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: var(--text-primary);
+  transition: none;
+}
+
+html[data-theme-ready="true"] body {
+  transition:
+    background-color 0.3s var(--ease-smooth),
+    color 0.3s var(--ease-smooth);
+}
+
+.dark body {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background-color: color-mix(in oklch, var(--brand-500), transparent 78%);
+  color: var(--text-primary);
+}
+
+.dark ::selection {
+  background-color: color-mix(in oklch, var(--brand-500), transparent 68%);
+  color: var(--on-brand);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--text-muted), transparent 45%);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--text-muted), transparent 25%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.lucide-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.dark .card-glow {
+  border-color: color-mix(in oklch, var(--border), transparent 10%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--border), transparent 35%),
+    inset 0 1px 0 color-mix(in oklch, var(--border), transparent 45%);
+}
+
+.prose {
+  --tw-prose-body: var(--color-text-primary);
+  --tw-prose-headings: var(--color-text-primary);
+  --tw-prose-links: var(--color-brand-500);
+  --tw-prose-code: var(--color-text-primary);
+  --tw-prose-quotes: var(--color-text-secondary);
+  --tw-prose-quote-borders: color-mix(in oklch, var(--brand-500), transparent 45%);
+}
+
+.dark .prose {
+  --tw-prose-body: var(--color-dark-text-primary);
+  --tw-prose-headings: var(--color-dark-text-primary);
+  --tw-prose-links: color-mix(in oklch, var(--color-brand-400), white 10%);
+  --tw-prose-code: var(--color-dark-text-primary);
+  --tw-prose-quotes: var(--color-dark-text-secondary);
+  --tw-prose-quote-borders: color-mix(in oklch, var(--color-brand-500), transparent 35%);
+}
+
+.article-prose {
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: var(--font-size-2xl);
+    margin-top: var(--spacing-2xl);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: var(--font-size-xl);
+    margin-top: var(--spacing-xl);
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+  }
+
+  a {
+    color: var(--color-brand-500);
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in oklch, var(--brand-500), transparent 60%);
+  }
+
+  code:not(pre code) {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    background-color: color-mix(in oklch, var(--surface-alt), transparent 10%);
+    border: 1px solid color-mix(in oklch, var(--border), transparent 20%);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+  }
+
+  code::before,
+  code::after {
+    content: none !important;
+  }
+
+  pre {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    backdrop-filter: none;
+  }
+
+  blockquote {
+    border-left-color: color-mix(in oklch, var(--brand-500), transparent 30%);
+    background-color: color-mix(in oklch, var(--surface-alt), transparent 30%);
+    border-radius: 0 0.5rem 0.5rem 0;
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    font-style: normal;
+    margin: var(--spacing-lg) 0;
+  }
+
+  img {
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.2);
+  }
+
+  strong {
+    color: var(--color-text-primary);
+  }
+}
+
+.article-prose .code-shell,
+.article-prose .code-shell-dark {
+  border: 1px solid color-mix(in oklch, var(--color-border), transparent 8%);
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background-color: color-mix(in oklch, var(--color-surface-elevated), transparent 3%);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1);
+  margin: var(--spacing-lg) 0;
+  position: relative;
+}
+
+.article-prose .code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid color-mix(in oklch, var(--color-border), transparent 12%);
+  padding: 0.45rem 0.75rem;
+  background-color: color-mix(in oklch, var(--color-surface-alt), transparent 12%);
+}
+
+.article-prose .code-toolbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.article-prose .code-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.article-prose .code-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 1.8rem;
+  min-width: 1.8rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.125rem;
+  border: 1px solid color-mix(in oklch, var(--color-border), transparent 12%);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease-smooth),
+    border-color 0.2s var(--ease-smooth),
+    background-color 0.2s var(--ease-smooth);
+}
+
+.article-prose .code-toolbar button::before {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.article-prose .code-toolbar .code-action-label {
+  line-height: 1;
+}
+
+.article-prose .code-toolbar button[data-code-action="copy"]::before {
+  content: "⎘";
+}
+
+.article-prose .code-toolbar button[data-code-action="wrap"]::before {
+  content: "↵";
+}
+
+.article-prose .code-toolbar button:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+  background-color: color-mix(in oklch, var(--color-surface), transparent 8%);
+}
+
+.article-prose .code-toolbar button:focus-visible {
+  outline-offset: 1px;
+}
+
+.article-prose .code-toolbar button[data-state="done"] {
+  color: var(--color-brand-600);
+  border-color: color-mix(in oklch, var(--color-brand-600), transparent 55%);
+}
+
+.article-prose .code-shell pre.astro-code,
+.article-prose .code-shell-dark pre.astro-code {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0;
+  border: 0;
+  border-left: 3px solid color-mix(in oklch, var(--color-text-muted), transparent 18%);
+  background-color: color-mix(in oklch, var(--paper-darker), transparent 25%) !important;
+}
+
+.article-prose .code-shell pre.astro-code code,
+.article-prose .code-shell-dark pre.astro-code code {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.58;
+}
+
+.article-prose .code-shell.is-wrapped pre.astro-code,
+.article-prose .code-shell-dark.is-wrapped pre.astro-code {
+  overflow-x: hidden !important;
+  white-space: pre-wrap;
+}
+
+.article-prose .code-shell.is-wrapped pre.astro-code .line,
+.article-prose .code-shell-dark.is-wrapped pre.astro-code .line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dark .article-prose {
+  h2 {
+    border-bottom-color: var(--color-dark-border);
+  }
+
+  p,
+  strong {
+    color: var(--color-dark-text-primary);
+  }
+
+  a {
+    color: color-mix(in oklch, var(--color-brand-400), white 10%);
+  }
+
+  code:not(pre code) {
+    background-color: color-mix(in oklch, var(--color-dark-surface-alt), transparent 4%);
+    border-color: color-mix(in oklch, var(--color-dark-border), transparent 18%);
+  }
+
+  blockquote {
+    background-color: color-mix(in oklch, var(--color-dark-surface-alt), transparent 25%);
+  }
+}
+
+.dark .article-prose .code-shell,
+.dark .article-prose .code-shell-dark {
+  border-color: color-mix(in oklch, var(--color-dark-border), transparent 4%);
+  background-color: color-mix(in oklch, var(--color-dark-surface-elevated), transparent 10%);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.28);
+}
+
+.dark .article-prose .code-toolbar {
+  border-bottom-color: color-mix(in oklch, var(--color-dark-border), transparent 5%);
+  background-color: color-mix(in oklch, var(--color-dark-surface-alt), transparent 12%);
+}
+
+.dark .article-prose .code-toolbar-meta {
+  color: var(--color-dark-text-muted);
+}
+
+.dark .article-prose .code-toolbar button {
+  color: var(--color-dark-text-muted);
+  border-color: color-mix(in oklch, var(--color-dark-border), transparent 15%);
+}
+
+.dark .article-prose .code-toolbar button:hover {
+  color: var(--color-dark-text-primary);
+  border-color: var(--color-dark-border);
+  background-color: color-mix(in oklch, var(--color-dark-surface), transparent 10%);
+}
+
+.dark .article-prose .code-toolbar button[data-state="done"] {
+  color: var(--color-brand-400);
+  border-color: color-mix(in oklch, var(--color-brand-400), transparent 45%);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+.dark .katex {
+  color: var(--text-primary);
+}
+
+.katex-formula .katex {
+  font-size: 1.1em;
+  color: var(--brand-600);
+}
+
+.dark .katex-formula .katex {
+  color: color-mix(in oklch, var(--brand-500), white 15%);
+}
+
+/* ─── @property: Animated Gradient Border ─── */
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border {
+  to { --border-angle: 360deg; }
+}
+
+.dark .card-paper:hover,
+.dark .ui-card-hover:hover {
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--surface-elevated), var(--surface-elevated)),
+    conic-gradient(from var(--border-angle), var(--brand-500), color-mix(in oklch, var(--gold-muted), transparent 40%), var(--brand-500));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: rotate-border 4s linear infinite;
+}
+
+/* ─── Dark Mode: Stardust Background ─── */
+
+@keyframes stardust-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-200px); }
+}
+
+.dark body {
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.dark body::after {
+  content: '';
+  position: fixed;
+  inset: -200px 0 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, color-mix(in oklch, var(--brand-500), transparent 72%) 50%, transparent 50%),
+    radial-gradient(1px 1px at 40% 60%, color-mix(in oklch, var(--gold-muted), transparent 65%) 50%, transparent 50%),
+    radial-gradient(0.8px 0.8px at 75% 35%, color-mix(in oklch, var(--text-muted), transparent 55%) 50%, transparent 50%),
+    radial-gradient(1.2px 1.2px at 55% 80%, color-mix(in oklch, var(--brand-500), transparent 78%) 50%, transparent 50%),
+    radial-gradient(0.6px 0.6px at 85% 15%, color-mix(in oklch, var(--gold-muted), transparent 70%) 50%, transparent 50%);
+  background-size: 200px 200px, 180px 180px, 160px 160px, 220px 220px, 140px 140px;
+  will-change: transform;
+  animation: stardust-drift 60s linear infinite;
+}
+
+/* ─── Dark Mode: Code Block Glow Pulse ─── */
+
+@keyframes code-glow-pulse {
+  0%, 100% { border-left-color: color-mix(in oklch, var(--brand-500), transparent 40%); }
+  50% { border-left-color: color-mix(in oklch, var(--brand-500), transparent 15%); }
+}
+
+.dark .article-prose .code-shell pre.astro-code,
+.dark .article-prose .code-shell-dark pre.astro-code {
+  border-left-color: color-mix(in oklch, var(--brand-500), transparent 35%);
+  animation: code-glow-pulse 4s var(--ease-smooth) infinite;
+}
+
+/* ─── View Transitions ─── */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  background-color: var(--surface);
+}
+
+::view-transition-old(article-title),
+::view-transition-new(article-title) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-spring);
+}
+
+::view-transition-old(nav-bar),
+::view-transition-new(nav-bar) {
+  animation-duration: 0.25s;
+}
+
+/* ─── SVG Brush Stroke Animation ─── */
+
+@keyframes brush-draw {
+  from { stroke-dashoffset: var(--stroke-length, 300); }
+  to { stroke-dashoffset: 0; }
+}
+
+.brush-stroke {
+  stroke-dasharray: var(--stroke-length, 300);
+  stroke-dashoffset: var(--stroke-length, 300);
+}
+
+.brush-stroke.is-revealed {
+  animation: brush-draw 1.2s var(--ease-spring) forwards;
+}
+
+/* ─── Writing Mode Utility ─── */
+
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}

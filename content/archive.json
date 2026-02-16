@@ -1,0 +1,15 @@
+{
+  "pageTitle": ["标签", "归档"],
+  "pageSubtitle": "Tag Archive",
+  "allTagLabel": "全部",
+  "allTagChar": "全",
+  "contextLabel": "Current Context",
+  "defaultContext": "技术全览",
+  "dirLabel": "dir: content/articles",
+  "indexLabel": "索引",
+  "statsArticleSuffix": "篇",
+  "statsTagSuffix": "个标签",
+  "decorativeChar": "归",
+  "footerTitle": "ENGINEER'S ARCHIVE",
+  "copyright": "SYSTEM.EXE"
+}

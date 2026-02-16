@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>夜读：标准技术文章 (Standardized Article)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b91c1c","background-light": "#f8f5f5",
+                        "background-dark": "#1a0f0f",
+                        "surface-dark": "#251616",
+                        "terminal-bg": "#120a0a",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "Noto Serif SC", "serif"],
+                        "mono": ["JetBrains Mono", "Fira Code", "monospace"],
+                        "sans": ["Inter", "Noto Sans SC", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                    typography: (theme) => ({
+                        DEFAULT: {
+                            css: {
+                                color: theme('colors.gray.300'),
+                                lineHeight: '1.8', // Standardized line-height
+                                fontSize: '18px', // Standardized body size
+                                h2: {
+                                    fontSize: '32px', // Standardized title size
+                                    marginTop: '2.5rem',
+                                    marginBottom: '1.5rem',
+                                    fontWeight: '600',
+                                    fontFamily: theme('fontFamily.display'),
+                                },
+                                p: {
+                                    marginTop: '1.5rem',
+                                    marginBottom: '1.5rem',
+                                }
+                            },
+                        },
+                    }),
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Noto+Serif+SC:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .latex-glow {
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+        }
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        ::selection {
+            background-color: rgba(185, 28, 28, 0.3);color: white;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200 font-display transition-colors duration-300 min-h-screen selection:bg-primary/30 antialiased">
+<div class="fixed top-0 left-0 w-full h-1 z-50 bg-primary/10">
+<div class="h-full bg-primary w-[35%]" role="progressbar"></div>
+</div>
+<div class="flex flex-col md:flex-row min-h-screen max-w-7xl mx-auto">
+<aside class="w-full md:w-24 lg:w-32 flex-shrink-0 border-b md:border-b-0 md:border-r border-primary/20 p-6 flex flex-row md:flex-col justify-between items-center md:items-start md:h-screen md:sticky md:top-0 bg-background-light dark:bg-background-dark z-40">
+<a class="group flex items-center justify-center w-10 h-10 border border-primary/40 rounded hover:bg-primary hover:border-primary transition-all duration-300" href="#">
+<span class="font-display font-bold text-xl text-primary group-hover:text-white">文</span>
+</a>
+<div class="hidden md:flex flex-grow flex-col justify-center items-center py-12 opacity-40 hover:opacity-80 transition-opacity">
+<span class="writing-vertical text-xs tracking-[0.3em] text-primary/80 font-serif">
+                    代码与诗歌 // Code &amp; Poetry
+                </span>
+</div>
+<div class="flex gap-4 md:flex-col items-center text-primary/60">
+<button class="hover:text-primary transition-colors">
+<span class="material-icons">arrow_back</span>
+</button>
+<button class="hover:text-primary transition-colors hidden md:block">
+<span class="material-icons">share</span>
+</button>
+</div>
+</aside>
+<main class="flex-grow px-6 md:px-12 lg:px-20 py-12 relative">
+<header class="mb-12 relative"> 
+<div class="absolute -top-4 -right-2 md:right-10 w-24 h-24 border-2 border-primary/30 rounded-full opacity-60 flex items-center justify-center rotate-12 pointer-events-none mix-blend-overlay">
+<div class="w-20 h-20 border border-primary/40 rounded-full flex items-center justify-center">
+<span class="writing-vertical text-primary font-serif font-bold text-sm tracking-widest">深夜阅览</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-3 mb-6 text-xs tracking-wider uppercase text-primary/70 font-sans">
+<span class="border border-primary/20 px-3 py-1 rounded-full bg-primary/5">Deep Learning</span>
+<span class="border border-primary/20 px-3 py-1 rounded-full bg-primary/5">NLP</span>
+<span class="border border-primary/20 px-3 py-1 rounded-full bg-primary/5">Architecture</span>
+</div>
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 text-gray-900 dark:text-gray-100 font-display tracking-tight">
+                    Attention Is All You Need:<br/>
+<span class="text-primary italic font-light opacity-90">A Modern Retrospective</span>
+</h1>
+<div class="flex items-center gap-6 text-sm text-gray-500 dark:text-gray-400 font-mono border-l-2 border-primary/40 pl-4 h-8">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary/20 overflow-hidden">
+<img alt="Profile portrait of a man looking thoughtful in black and white" class="w-full h-full object-cover grayscale opacity-80" data-alt="Author portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbtNxEpwwCh4WMSP6m2mI9SgLB5-g9-aMi0uQZJoPb6QIYgHfFdMOAzqlEFpP8-J9IsApyQKJyjOZ48OUQYgIcSuX2FHc5l7FyiiTIjGLlqVSZBxs_w_K5gkvSm5zVmLVFUtHLVtgFzbUL5vnXsC4hZuVyBm8OTNJaCyME6VoD07Pc0kfi1lWf9d65ExYbrp5M2pe-UFJ4hUV5361WygTorf5ufSMXy0ChKKOMBG15pgga1OkV7VsgEtCmP86IxIWcIZacJKz0sXs"/>
+</div>
+<span>Chen Wei</span>
+</div>
+<span>•</span>
+<time>2023.10.27</time>
+<span>•</span>
+<span>12 min read</span>
+</div>
+</header>
+<article class="prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-300">
+<p class="text-xl md:text-2xl leading-relaxed font-light mb-12 text-gray-600 dark:text-gray-300 first-letter:text-5xl first-letter:font-bold first-letter:text-primary first-letter:mr-3 first-letter:float-left">
+                    The landscape of Natural Language Processing was irrevocably altered with the introduction of the Transformer architecture. Before we dive into the complex optimization techniques of 2024, it is essential to return to the roots—the elegant mathematical simplicity of the self-attention mechanism.
+                </p>
+<h2 class="text-[32px] leading-[1.4] font-semibold mt-16 mb-6 flex items-center gap-3 text-gray-100" id="section-1">
+<span class="text-primary text-sm font-mono translate-y-[2px]">01.</span>
+                    The Shift from Recurrence
+                </h2>
+<p class="mb-8 text-[18px] leading-[1.8]">
+                    Recurrent Neural Networks (RNNs) and LSTMs dominated the field for years. However, their sequential nature precluded parallelization within training examples. This constraint became a critical bottleneck at longer sequence lengths, as memory constraints limited batching across examples.
+                </p>
+<blockquote class="border-l-4 border-primary bg-primary/5 pl-6 py-6 my-10 italic text-gray-400 font-serif text-lg rounded-r-lg relative overflow-hidden">
+<span class="absolute -left-2 top-0 text-6xl text-primary/10 font-serif">"</span>
+                    Is it possible to dispense with recurrence and convolutions entirely? The answer, as it turns out, is a resounding yes.
+                </blockquote>
+<p class="mb-8 text-[18px] leading-[1.8]">
+                    The Transformer, relying entirely on an attention mechanism to draw global dependencies between input and output, allows for significantly more parallelization.
+                </p>
+<h2 class="text-[32px] leading-[1.4] font-semibold mt-16 mb-6 flex items-center gap-3 text-gray-100" id="section-2">
+<span class="text-primary text-sm font-mono translate-y-[2px]">02.</span>
+                    Mathematical Foundations
+                </h2>
+<p class="mb-6 text-[18px] leading-[1.8]">
+                    At the core of the Transformer is the Scaled Dot-Product Attention. The input consists of queries and keys of dimension $d_k$, and values of dimension $d_v$.
+                </p>
+<div class="my-10 py-12 px-8 bg-surface-dark rounded-xl border border-primary/10 flex flex-col items-center justify-center relative overflow-hidden group min-h-[200px]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+<div class="absolute top-3 right-4 text-xs font-mono text-primary/40 uppercase tracking-widest">Equation 1.1</div>
+<div class="text-2xl md:text-3xl lg:text-4xl text-white font-display italic latex-glow tracking-wide text-center z-10">
+                        Attention(Q, K, V) = softmax<span class="mx-2 text-3xl">(</span><div class="inline-block align-middle text-center"><div class="border-b border-white/30 mb-1 pb-1">QK<sup>T</sup></div><div>√d<sub>k</sub></div></div><span class="mx-2 text-3xl">)</span>V
+                    </div>
+</div>
+<p class="mb-8 text-[18px] leading-[1.8]">
+                    This formula calculates the weights for each value vector. The dot product $QK^T$ determines the compatibility of the query with the key. The division by $\sqrt{d_k}$ counteracts the effect of small gradients in the softmax function for large values of $d_k$.
+                </p>
+<h2 class="text-[32px] leading-[1.4] font-semibold mt-16 mb-6 flex items-center gap-3 text-gray-100" id="section-3">
+<span class="text-primary text-sm font-mono translate-y-[2px]">03.</span>
+                    Implementation in PyTorch
+                </h2>
+<p class="mb-6 text-[18px] leading-[1.8]">
+                    Translating the mathematical elegance into efficient code is the engineer's craft. Below is a simplified implementation of the `MultiHeadAttention` block, stripped of dropout layers for clarity.
+                </p>
+<div class="my-10 rounded-lg overflow-hidden border border-primary/10 shadow-2xl bg-terminal-bg relative min-h-[400px]">
+<div class="flex items-center px-4 py-3 bg-white/5 border-b border-white/5">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-[#b91c1c]"></div> 
+<div class="w-3 h-3 rounded-full bg-[#b91c1c]/60"></div>
+<div class="w-3 h-3 rounded-full bg-[#b91c1c]/30"></div>
+</div>
+<div class="ml-4 text-xs font-mono text-gray-500">attention.py</div>
+<div class="ml-auto text-xs font-mono text-primary/60 cursor-pointer hover:text-primary transition-colors">COPY</div>
+</div>
+<div class="p-6 overflow-x-auto">
+<pre class="font-mono text-sm leading-relaxed"><code class="language-python">
+<span class="text-pink-400">class</span> <span class="text-yellow-200">MultiHeadAttention</span>(<span class="text-blue-300">nn.Module</span>):
+    <span class="text-pink-400">def</span> <span class="text-purple-300">__init__</span>(<span class="text-orange-200">self</span>, d_model, num_heads):
+        <span class="text-blue-300">super</span>(MultiHeadAttention, <span class="text-orange-200">self</span>).__init__()
+        <span class="text-gray-500"># Verify that model dimension is divisible by heads</span>
+        <span class="text-pink-400">assert</span> d_model % num_heads == <span class="text-green-300">0</span>
+        <span class="text-orange-200">self</span>.d_k = d_model // num_heads
+        <span class="text-orange-200">self</span>.num_heads = num_heads
+        <span class="text-gray-500"># Linear projections for Q, K, V</span>
+        <span class="text-orange-200">self</span>.linear_layers = nn.ModuleList([
+            nn.Linear(d_model, d_model) <span class="text-pink-400">for</span> _ <span class="text-pink-400">in</span> <span class="text-blue-300">range</span>(<span class="text-green-300">3</span>)
+        ])
+        <span class="text-orange-200">self</span>.output_linear = nn.Linear(d_model, d_model)
+    <span class="text-pink-400">def</span> <span class="text-purple-300">forward</span>(<span class="text-orange-200">self</span>, query, key, value, mask=<span class="text-blue-300">None</span>):
+        batch_size = query.size(<span class="text-green-300">0</span>)
+        <span class="text-gray-500"># 1) Do all the linear projections in batch from d_model =&gt; h x d_k</span>
+        query, key, value = [
+            l(x).view(batch_size, -1, <span class="text-orange-200">self</span>.num_heads, <span class="text-orange-200">self</span>.d_k).transpose(<span class="text-green-300">1</span>, <span class="text-green-300">2</span>)
+            <span class="text-pink-400">for</span> l, x <span class="text-pink-400">in</span> <span class="text-blue-300">zip</span>(<span class="text-orange-200">self</span>.linear_layers, (query, key, value))
+        ]
+        <span class="text-gray-500"># 2) Apply attention on all the projected vectors in batch</span>
+        x, attn = attention(query, key, value, mask=mask, dropout=<span class="text-blue-300">None</span>)
+        <span class="text-gray-500"># 3) "Concat" using a view and apply a final linear</span>
+        x = x.transpose(<span class="text-green-300">1</span>, <span class="text-green-300">2</span>).contiguous().view(batch_size, -1, <span class="text-orange-200">self</span>.num_heads * <span class="text-orange-200">self</span>.d_k)
+        <span class="text-pink-400">return</span> <span class="text-orange-200">self</span>.output_linear(x)
+</code></pre>
+</div>
+</div>
+<p class="mb-8 text-[18px] leading-[1.8]">
+                    Notice how the tensor reshaping (`view` and `transpose`) is handled. This is the "magic" that enables the multi-head mechanism to process different representation subspaces efficiently on GPU hardware.
+                </p>
+<figure class="my-12">
+<div class="relative rounded-lg overflow-hidden border border-primary/20 bg-surface-dark group">
+<img alt="Abstract visualization of neural network connections glowing in the dark" class="w-full h-auto object-cover opacity-70 hover:opacity-90 transition-opacity duration-500 grayscale mix-blend-luminosity" data-alt="Neural network node visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDldbqNQvVlooxqnchNP7sIv7mACYsFfwqfj5E3ECz_s81cTb5JCSkyDUpBYOLfzYCZ9MxDTSK_ps1mr5tgTCLXfvl1BeCwdKDo5kRjc8UFPsfl27QKS7mtAMvJenxdPyB4jOVEtkhedH8Ut13AUtWq8_yeJ4fNwmH0O3ab2WdmAUf9oEy4eSmkIIxHBGErdzNJ13Rim4d9IeTP4gkp3wJUUTn5lQlLjUtx6kvtmxjAsS6EZIgHxKdtVtWt3rN9KeGwVT0yL6S7lU"/>
+<div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
+<figcaption class="text-sm font-mono text-gray-400 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary inline-block animate-pulse"></span>
+                                Visualizing Attention Heads in Layer 4
+                            </figcaption>
+</div>
+</div>
+</figure>
+<h2 class="text-[32px] leading-[1.4] font-semibold mt-16 mb-6 flex items-center gap-3 text-gray-100" id="section-4">
+<span class="text-primary text-sm font-mono translate-y-[2px]">04.</span>
+                    Conclusion
+                </h2>
+<p class="text-[18px] leading-[1.8]">
+                    The Transformer is more than just an algorithm; it is a shift in perspective. By flattening the temporal dimension into spatial attention, we trade memory for compute and parallelization capability. In the next article, we will explore the <strong>BERT</strong> architecture and how bidirectional training leveraged this foundation.
+                </p>
+<div class="mt-16 pt-8 border-t border-primary/20 flex flex-col items-end">
+<div class="w-32 h-32 border border-dashed border-primary/30 rounded-full flex items-center justify-center mb-4 rotate-[-10deg]">
+<div class="text-center">
+<span class="block text-primary font-serif font-bold text-xl">陈</span>
+<span class="block text-xs text-primary/60 uppercase tracking-widest mt-1">Approved</span>
+</div>
+</div>
+<p class="font-display italic text-gray-500">Written in Shanghai</p>
+</div>
+</article>
+<div class="mt-12 flex flex-wrap gap-2">
+<a class="px-4 py-2 rounded-lg bg-surface-dark border border-primary/20 text-gray-400 hover:text-white hover:border-primary/50 transition-colors text-sm" href="#">#MachineLearning</a>
+<a class="px-4 py-2 rounded-lg bg-surface-dark border border-primary/20 text-gray-400 hover:text-white hover:border-primary/50 transition-colors text-sm" href="#">#PyTorch</a>
+<a class="px-4 py-2 rounded-lg bg-surface-dark border border-primary/20 text-gray-400 hover:text-white hover:border-primary/50 transition-colors text-sm" href="#">#Transformer</a>
+</div>
+<div class="mt-16 p-8 rounded-xl bg-gradient-to-r from-surface-dark to-transparent border border-primary/10 hover:border-primary/30 transition-all group cursor-pointer">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<div class="text-xs text-primary/60 font-mono mb-2 uppercase tracking-wider">Next Reading</div>
+<h3 class="text-xl md:text-2xl font-display font-bold text-gray-200 group-hover:text-primary transition-colors">
+                            Optimizing BERT for Edge Devices
+                        </h3>
+<p class="text-gray-500 mt-2 line-clamp-1">Quantization strategies and knowledge distillation techniques...</p>
+</div>
+<div class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all">
+<span class="material-icons text-gray-400 group-hover:text-white">arrow_forward</span>
+</div>
+</div>
+</div>
+<footer class="mt-24 pb-12 text-center border-t border-primary/10 pt-8">
+<div class="mb-4">
+<span class="font-display font-bold text-2xl text-primary/80">文</span>
+</div>
+<p class="text-sm text-gray-600 font-mono">
+                    © 2023 Midnight Ink Gallery. <br class="md:hidden"/>Designed for Engineers.
+                </p>
+</footer>
+</main>
+<aside class="hidden xl:block w-64 flex-shrink-0 p-6 h-screen sticky top-0 overflow-y-auto scrollbar-hide">
+<div class="mt-24">
+<h4 class="text-xs font-mono text-primary/60 uppercase tracking-widest mb-6 border-b border-primary/10 pb-2">Contents</h4>
+<nav class="space-y-4 relative">
+<div class="absolute left-0 top-0 bottom-0 w-[1px] bg-white/5"></div>
+<a class="block pl-4 border-l-2 border-primary text-primary text-sm font-medium transition-colors" href="#section-1">
+                        The Shift from Recurrence
+                    </a>
+<a class="block pl-4 border-l-2 border-transparent text-gray-500 hover:text-gray-300 text-sm transition-colors hover:border-primary/30" href="#section-2">
+                        Mathematical Foundations
+                    </a>
+<a class="block pl-4 border-l-2 border-transparent text-gray-500 hover:text-gray-300 text-sm transition-colors hover:border-primary/30" href="#section-3">
+                        Implementation in PyTorch
+                    </a>
+<a class="block pl-4 border-l-2 border-transparent text-gray-500 hover:text-gray-300 text-sm transition-colors hover:border-primary/30" href="#section-4">
+                        Conclusion
+                    </a>
+</nav>
+<div class="mt-16 bg-surface-dark/50 p-4 rounded border border-primary/10 backdrop-blur-sm">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-icons text-primary/70 text-sm">schedule</span>
+<span class="text-xs text-gray-400">Reading time: 12m</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-icons text-primary/70 text-sm">translate</span>
+<span class="text-xs text-gray-400">ZH / EN</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+
+</body></html>

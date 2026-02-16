@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TopNav from "../components/TopNav.astro";
+import Footer from "../components/Footer.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+import SearchModal from "../components/react/SearchModal";
+import { getCollection, getEntry } from "astro:content";
+
+const siteEntry = await getEntry("site", "main");
+const siteData = siteEntry!.data;
+const projectEntries = await getCollection("projects");
+const PROJECTS = projectEntries.map((e) => e.data);
+---
+
+<BaseLayout title={siteData.projectsPage.heading}>
+  <TopNav slot="nav" brandMode="minimal" />
+  <SearchModal client:idle />
+
+  <section class="mx-auto max-w-[var(--container-max-width)] px-6 pt-12 pb-8">
+    <ScrollReveal type="calligraphy">
+      <div class="font-mono">
+        <p class="mb-2 text-xs text-text-muted">
+          <span class="text-brand-600 dark:text-brand-400">~</span>/PROJECTS
+        </p>
+        <h1 class="mb-3 text-3xl font-bold font-serif text-text-primary md:text-4xl">
+          {siteData.projectsPage.heading}
+        </h1>
+        <p class="max-w-lg text-sm font-sans text-pretty text-text-secondary">
+          {siteData.projectsPage.subtitle}
+        </p>
+      </div>
+    </ScrollReveal>
+  </section>
+
+  <section class="mx-auto max-w-[var(--container-max-width)] px-6 pb-16">
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {PROJECTS.map((project, index) => (
+        <ScrollReveal type="stagger" staggerIndex={index % 3}>
+          <ProjectCard project={project} />
+        </ScrollReveal>
+      ))}
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+type RevealType = 'calligraphy' | 'ink-spread' | 'scroll-unfold' | 'stagger' | 'fade-up';
+
+interface Props {
+  type?: RevealType;
+  tag?: string;
+  class?: string;
+  delay?: number;
+  threshold?: number;
+  staggerIndex?: number;
+}
+
+const {
+  type = 'fade-up',
+  tag = 'div',
+  class: className = '',
+  delay = 0,
+  threshold = 0.15,
+  staggerIndex = 0,
+} = Astro.props;
+
+const Tag = tag as any;
+const staggerDelay = type === 'stagger' ? staggerIndex * 80 : delay;
+---
+
+<Tag
+  class:list={[`reveal reveal-${type}`, className]}
+  data-reveal
+  data-reveal-type={type}
+  data-reveal-threshold={threshold}
+  style={staggerDelay > 0 ? `--reveal-delay: ${staggerDelay}ms` : undefined}
+>
+  <slot />
+</Tag>
+
+<script>
+  function initReveal() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (reduceMotion) {
+      elements.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            const delay = parseInt(el.style.getPropertyValue('--reveal-delay') || '0', 10);
+            if (delay > 0) {
+              setTimeout(() => el.classList.add('is-revealed'), delay);
+            } else {
+              el.classList.add('is-revealed');
+            }
+            observer.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+  }
+
+  initReveal();
+  document.addEventListener('astro:after-swap', initReveal);
+</script>

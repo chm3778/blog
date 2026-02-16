@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>墨染：标准暗色 (Standardized Dark)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C5B358","accent-red": "#A63B2D","background-light": "#f8f7f6",
+                        "background-dark": "#1A1A1A","surface-dark": "#242424","text-body": "#D9D9D9","code-bg": "rgba(40, 40, 40, 0.6)",},
+                    fontFamily: {
+                        "display": ["'Noto Serif'", "'Noto Serif SC'", "serif"],
+                        "mono": ["'JetBrains Mono'", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "9999px"},
+                    backgroundImage: {
+                        'noise': "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDI1Ii8+Cjwvc3ZnPg==')",
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1A1A; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5B358; 
+        }
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .glow-text {
+            text-shadow: 0 0 15px rgba(197, 179, 88, 0.15);
+        }
+        .glow-line {
+            box-shadow: 0 0 8px rgba(197, 179, 88, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-text-body font-display transition-colors duration-300 min-h-screen relative overflow-x-hidden">
+<div class="fixed inset-0 pointer-events-none opacity-30 mix-blend-overlay bg-noise z-50"></div>
+<div class="flex flex-col md:flex-row min-h-screen">
+<header class="md:hidden flex justify-between items-center p-6 border-b border-white/5 bg-background-dark sticky top-0 z-40">
+<div class="text-2xl font-bold tracking-widest text-primary glow-text">墨染</div>
+<button class="text-white/80 hover:text-primary transition-colors">
+<span class="material-icons">menu</span>
+</button>
+</header>
+<nav class="hidden md:flex w-24 flex-col items-center justify-between py-12 border-r border-white/5 fixed h-screen left-0 top-0 bg-background-dark/95 backdrop-blur-sm z-40">
+<div class="flex flex-col items-center gap-8">
+<div class="w-10 h-10 rounded border border-accent-red/30 flex items-center justify-center text-accent-red font-bold text-xl bg-accent-red/5">
+                墨
+            </div>
+</div>
+<div class="flex flex-col gap-12 text-lg tracking-[0.2em] font-light text-gray-500">
+<a class="vertical-text hover:text-primary transition-colors duration-500 hover:glow-text relative group text-primary" href="#">
+<span class="absolute -right-3 top-1/2 -translate-y-1/2 w-1 h-1 bg-accent-red rounded-full opacity-100 transition-opacity"></span>
+                首页
+            </a>
+<a class="vertical-text hover:text-primary transition-colors duration-500 hover:glow-text" href="#">
+                归档
+            </a>
+<a class="vertical-text hover:text-primary transition-colors duration-500 hover:glow-text" href="#">
+                关于
+            </a>
+</div>
+<div class="flex flex-col gap-6">
+<button class="text-gray-500 hover:text-primary transition-colors">
+<span class="material-icons text-lg">search</span>
+</button>
+<button class="text-gray-500 hover:text-primary transition-colors">
+<span class="material-icons text-lg">dark_mode</span>
+</button>
+</div>
+</nav>
+<main class="flex-1 md:ml-24 relative">
+<section class="min-h-[80vh] flex flex-col justify-center px-6 md:px-20 lg:px-32 relative overflow-hidden">
+<div class="absolute top-20 right-10 md:right-32 text-8xl md:text-9xl opacity-[0.03] font-serif select-none pointer-events-none text-white">
+                Minimalism
+            </div>
+<div class="absolute bottom-1/4 right-0 w-1/3 h-[1px] bg-gradient-to-l from-primary/30 to-transparent"></div>
+<div class="absolute top-1/3 left-10 w-[1px] h-32 bg-gradient-to-b from-primary/30 to-transparent"></div>
+<div class="relative z-10 max-w-3xl">
+<div class="flex items-center gap-4 mb-6">
+<span class="h-[1px] w-12 bg-primary/50 glow-line"></span>
+<span class="text-primary/80 font-mono text-sm tracking-widest uppercase">The Foyer</span>
+</div>
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-light mb-8 text-primary tracking-tight leading-tight glow-text">
+                    Code &amp; <br/>
+<span class="italic font-thin text-text-body/60 ml-12">Silence.</span>
+</h1>
+<p class="text-lg md:text-xl text-text-body/80 font-light max-w-lg leading-relaxed mb-12 border-l border-primary/20 pl-6">
+                    A digital garden cultivating thoughts on software architecture, 
+                    vintage aesthetics, and the quiet spaces between lines of code.
+                </p>
+<div class="bg-code-bg border border-white/10 p-6 rounded relative backdrop-blur-sm max-w-xl group hover:border-primary/30 transition-colors duration-500 shadow-lg shadow-black/20">
+<div class="absolute -top-3 left-6 px-2 bg-background-dark text-xs text-primary/70 font-mono border border-white/5 rounded-sm">LaTeX / Math</div>
+<div class="font-mono text-sm text-gray-300">
+<span class="text-accent-red/80">\int</span>_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
+                    </div>
+<div class="mt-4 font-mono text-xs text-gray-500 border-t border-white/5 pt-3 flex justify-between">
+<span>Gaussian Integral</span>
+<span class="text-primary/50">#math #beauty</span>
+</div>
+</div>
+</div>
+</section>
+<section class="px-6 md:px-20 lg:px-32 py-20 bg-gradient-to-b from-transparent to-black/20">
+<div class="flex justify-between items-end mb-16 border-b border-white/10 pb-4">
+<h2 class="text-3xl font-light tracking-widest text-primary/90">
+                    近<span class="text-accent-red/60 mx-1">·</span>作
+                    <span class="block text-sm text-gray-500 mt-2 font-mono tracking-normal">Recent Writings</span>
+</h2>
+<a class="text-sm text-primary hover:text-white transition-colors flex items-center gap-1 group" href="#">
+                    View Archive 
+                    <span class="material-icons text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+<article class="lg:col-span-8 group cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden rounded relative mb-6 border border-white/5">
+<div class="absolute inset-0 bg-primary/10 mix-blend-color group-hover:bg-transparent transition-all duration-700 z-10"></div>
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 grayscale group-hover:grayscale-0" data-alt="Abstract moody dark landscape with minimal light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHUMycaI63jnFUPA8hEoN1c30MamtrV_rZe1vBqcNWhsJntw7mNHXCbtGgpBWjl-cGsM7TaMew7S9BMPoykLutKOMJ6Y4R19MdK9K4vNhs-ePAKnoD7Z1agLbi3_6rqVLdl1kInPwmdvVbrGazg3PGClQQzHdw3Uzuctn2S41AX7wOTul4n6vx_kaKQBckdxST7DfEw8gVqVf3B8aMkSWIRPp93ED3LLgeeNXxsobGbv3BjEwStdf_UYYGjzva6cXBppLpoGHjIG0"/>
+</div>
+<div class="flex items-baseline gap-4 mb-3">
+<span class="text-primary text-xs font-mono border border-primary/30 px-2 py-0.5 rounded-full">Engineering</span>
+<span class="text-gray-500 text-xs font-serif italic">October 12, 2023</span>
+</div>
+<h3 class="text-3xl font-medium text-text-body mb-3 group-hover:text-primary transition-colors">The Art of Refactoring: Removing the Noise</h3>
+<p class="text-gray-400 font-light leading-relaxed line-clamp-3">
+                        Code, like prose, suffers from verbosity. In this exploration of legacy systems, we discuss how to identify the essential structure within a chaotic codebase, drawing parallels to minimalist ink wash painting.
+                    </p>
+</article>
+<div class="lg:col-span-4 flex flex-col gap-12 lg:pt-8">
+<article class="group cursor-pointer">
+<div class="flex items-baseline gap-3 mb-2">
+<span class="w-2 h-2 rounded-full bg-accent-red/40 group-hover:bg-accent-red transition-colors"></span>
+<span class="text-gray-500 text-xs font-serif">September 28, 2023</span>
+</div>
+<h3 class="text-xl font-medium text-text-body/90 mb-2 group-hover:text-primary transition-colors">
+                            Vim Configuration for Zen Mode
+                        </h3>
+<p class="text-sm text-gray-500 leading-relaxed mb-4">
+                            Stripping down your IDE to the bare essentials to achieve a flow state akin to meditation.
+                        </p>
+<div class="h-[1px] w-full bg-white/5 group-hover:w-full transition-all duration-500"></div>
+</article>
+<article class="group cursor-pointer">
+<div class="flex items-baseline gap-3 mb-2">
+<span class="w-2 h-2 rounded-full bg-accent-red/40 group-hover:bg-accent-red transition-colors"></span>
+<span class="text-gray-500 text-xs font-serif">September 15, 2023</span>
+</div>
+<h3 class="text-xl font-medium text-text-body/90 mb-2 group-hover:text-primary transition-colors">
+                            Understanding Async Patterns
+                        </h3>
+<p class="text-sm text-gray-500 leading-relaxed mb-4">
+                            A deep dive into the event loop, visualized through temporal diagrams.
+                        </p>
+<div class="h-[1px] w-full bg-white/5 group-hover:w-full transition-all duration-500"></div>
+</article>
+<div class="bg-code-bg p-6 rounded border border-white/10 relative overflow-hidden group shadow-lg">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-full"></div>
+<h4 class="text-primary/80 font-mono text-xs uppercase tracking-widest mb-4">Snippet of the Day</h4>
+<pre class="font-mono text-xs text-gray-400 overflow-x-auto"><code class="language-javascript"><span class="text-primary">const</span> <span class="text-blue-400">zen</span> = (<span class="text-orange-300">mind</span>) =&gt; {
+  <span class="text-primary">if</span> (mind.<span class="text-blue-400">isEmpty</span>()) {
+    <span class="text-primary">return</span> <span class="text-green-400">true</span>;
+  }
+  <span class="text-primary">return</span> <span class="text-blue-400">zen</span>(mind.<span class="text-blue-400">clear</span>());
+};</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-6 md:px-0">
+<div class="w-full h-80 md:h-96 relative overflow-hidden group">
+<img class="w-full h-full object-cover object-center grayscale opacity-60 group-hover:opacity-80 transition-opacity duration-1000" data-alt="Close up of black ink swirling in water creating abstract shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtTra9CrfyPA7ZnXky7oOouZ7GGaDQucw3o2-kbHCzhkqth2sfBBxWCZAdQOg8qMNIFm8IuMnEH22oa4-15qrQKU5BXSLE7pPmffuhRisvLz1_XvqkF23p5wTAjMMaTC-FDBZLT41WX6TPCEHNo1CcDBBkQPkclMZz9CCkC0Aso1KJkh6SMW2RiVFDnND4JTEsXQek2Uts7IIf2H5SLgAqtgC17Fs8fAyurn39PaQHEHBaH6i4PgP2-eiQe0FT8NtyE1fbvlMfiPQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent"></div>
+<div class="absolute bottom-10 left-6 md:left-20 lg:left-32">
+<h2 class="text-4xl md:text-5xl font-light text-text-body mb-2 tracking-wide glow-text">静寂</h2>
+<p class="text-primary font-mono text-sm tracking-widest uppercase">Tranquility in complexity</p>
+</div>
+</div>
+</section>
+<section class="px-6 md:px-20 lg:px-32 py-20">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16">
+<div class="max-w-lg">
+<h2 class="text-2xl font-light text-primary/90 mb-4">Selected Projects</h2>
+<p class="text-gray-500 font-light">
+                        Open source contributions and experiments in computational geometry.
+                    </p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<a class="group block bg-surface-dark rounded p-6 border border-white/5 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300" href="#">
+<div class="flex justify-between items-start mb-6">
+<span class="material-icons text-primary/70 text-3xl">terminal</span>
+<span class="text-xs font-mono text-gray-500 border border-gray-700 px-2 py-1 rounded">v2.0.1</span>
+</div>
+<h3 class="text-lg text-text-body mb-2 group-hover:text-primary transition-colors">Term-Ink</h3>
+<p class="text-sm text-gray-400 mb-6 font-light">
+                        A highly configurable terminal emulator renderer focusing on typography and ligatures.
+                    </p>
+<div class="flex gap-3 text-xs text-gray-600 font-mono">
+<span>Rust</span>
+<span>WGPU</span>
+</div>
+</a>
+<a class="group block bg-surface-dark rounded p-6 border border-white/5 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300" href="#">
+<div class="flex justify-between items-start mb-6">
+<span class="material-icons text-primary/70 text-3xl">auto_graph</span>
+<span class="text-xs font-mono text-gray-500 border border-gray-700 px-2 py-1 rounded">Beta</span>
+</div>
+<h3 class="text-lg text-text-body mb-2 group-hover:text-primary transition-colors">Fractal Gen</h3>
+<p class="text-sm text-gray-400 mb-6 font-light">
+                        WebAssembly-powered fractal explorer allowing deep zooms into the Mandelbrot set.
+                    </p>
+<div class="flex gap-3 text-xs text-gray-600 font-mono">
+<span>C++</span>
+<span>WASM</span>
+</div>
+</a>
+<a class="group block bg-surface-dark rounded p-6 border border-white/5 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300" href="#">
+<div class="flex justify-between items-start mb-6">
+<span class="material-icons text-primary/70 text-3xl">architecture</span>
+<span class="text-xs font-mono text-gray-500 border border-gray-700 px-2 py-1 rounded">WIP</span>
+</div>
+<h3 class="text-lg text-text-body mb-2 group-hover:text-primary transition-colors">Structura</h3>
+<p class="text-sm text-gray-400 mb-6 font-light">
+                        A minimalist documentation generator for complex software architectures.
+                    </p>
+<div class="flex gap-3 text-xs text-gray-600 font-mono">
+<span>Go</span>
+<span>Templates</span>
+</div>
+</a>
+</div>
+</section>
+<footer class="mt-20 border-t border-white/5 bg-[#12100d] px-6 md:px-20 lg:px-32 py-12">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="text-xl font-bold tracking-widest text-primary/80">墨染</div>
+<p class="text-xs text-gray-600 font-mono">© 2023 Midnight Ink. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-gray-500 hover:text-primary transition-colors text-sm" href="#">GitHub</a>
+<a class="text-gray-500 hover:text-primary transition-colors text-sm" href="#">Twitter</a>
+<a class="text-gray-500 hover:text-primary transition-colors text-sm" href="#">RSS</a>
+</div>
+</div>
+<div class="mt-12 text-center">
+<p class="text-[10px] text-gray-700 font-mono uppercase tracking-[0.3em]">Designed with <span class="text-primary">Silence</span></p>
+</div>
+</footer>
+<button class="fixed bottom-8 right-8 w-12 h-12 bg-primary/10 hover:bg-primary text-primary hover:text-background-dark rounded-full border border-primary/30 flex items-center justify-center transition-all duration-300 z-40 group backdrop-blur-sm">
+<span class="material-icons group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</main>
+</div>
+
+</body></html>

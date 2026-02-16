@@ -1,0 +1,13 @@
+{
+  "defaultTag": "未分类",
+  "defaultIcon": "Hash",
+  "rules": [
+    { "icon": "Calculator", "keywords": ["算法", "图论", "动态规划", "数学", "递归"] },
+    { "icon": "Building2", "keywords": ["架构", "系统", "微服务", "设计模式"] },
+    { "icon": "Palette", "keywords": ["前端", "交互", "动画", "样式", "css", "ui"] },
+    { "icon": "Server", "keywords": ["后端", "api", "数据库", "node", "go", "infra"] },
+    { "icon": "Camera", "keywords": ["摄影", "photo", "视觉"] },
+    { "icon": "Cpu", "keywords": ["性能", "编译", "wasm", "底层"] },
+    { "icon": "Terminal", "keywords": ["命令行", "终端", "工具链"] }
+  ]
+}

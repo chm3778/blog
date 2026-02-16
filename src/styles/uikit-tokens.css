@@ -1,0 +1,156 @@
+:root {
+  /* Layout & Spacing */
+  --container-max-width: 1280px;
+  --container-padding: 1.5rem; /* px-6 */
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* Typography Scale */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  --font-size-6xl: 3.75rem;   /* 60px */
+
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+
+  /* Colors - Light Theme (Default) */
+  --surface: #f8f6f6;
+  --surface-alt: #fdfbf7;
+  --surface-elevated: #ffffff;
+  --paper-darker: #f2eee5;
+
+  --text-primary: #2c2423;
+  --text-secondary: #544744;
+  --text-muted: #8c7b75;
+
+  --border: #d9cec9;
+  --border-subtle: #ebe3df;
+
+  --brand-500: #a43b2d;
+  --brand-600: #8a2f23;
+  --brand-700: #73261d;
+
+  --gold-muted: #8c7b75;
+  --focus-ring: #a43b2d;
+  --interactive-hover: #f3efea;
+  --interactive-active: #ece3db;
+  --touch-target-min: 44px;
+  --on-brand: #ffffff;
+
+  /* Syntax Highlighting - Light */
+  --astro-code-color-text: #2c2423;
+  --astro-code-color-background: transparent;
+  --astro-code-token-constant: #a43b2d;
+  --astro-code-token-string: #355f45;
+  --astro-code-token-comment: #8c7b75;
+  --astro-code-token-keyword: #a43b2d;
+  --astro-code-token-parameter: #6b5750;
+  --astro-code-token-function: #704e44;
+  --astro-code-token-string-expression: #355f45;
+  --astro-code-token-punctuation: #8c7b75;
+  --astro-code-token-link: #a43b2d;
+}
+
+.dark {
+  /* Colors - Dark Theme */
+  --surface: #1f1513; /* Corrected from #1f1413 to match Stitch #1f1513 */
+  --surface-alt: #26201f;
+  --surface-elevated: #2c2423;
+  --paper-darker: #362d2c;
+
+  --text-primary: #e0e0e0;
+  --text-secondary: #cdbbad;
+  --text-muted: #8c7b75;
+
+  --border: #4a3e3c;
+  --border-subtle: #3a302f;
+
+  --brand-500: #a53a2c;
+  --brand-600: #8f2f23;
+  --brand-700: #7a281d;
+
+  --gold-muted: #8c7b75;
+  --focus-ring: #a53a2c;
+  --interactive-hover: #312828;
+  --interactive-active: #3a2f2e;
+  --on-brand: #ffffff;
+
+  /* Syntax Highlighting - Dark */
+  --astro-code-color-text: #e0e0e0;
+  --astro-code-color-background: transparent;
+  --astro-code-token-constant: #cdbbad;
+  --astro-code-token-string: #9dc6a2;
+  --astro-code-token-comment: #8c7b75;
+  --astro-code-token-keyword: #d16f62;
+  --astro-code-token-parameter: #d2c4ba;
+  --astro-code-token-function: #b8a99f;
+  --astro-code-token-string-expression: #9dc6a2;
+  --astro-code-token-punctuation: #8c7b75;
+  --astro-code-token-link: #cdbbad;
+}
+
+@theme {
+  --font-serif: "Newsreader", "Noto Serif SC", serif;
+  --font-sans: "Newsreader", "Noto Sans SC", serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Mapping tokens to Tailwind theme */
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-paper-darker: var(--paper-darker);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  
+  --color-gold-muted: var(--gold-muted);
+
+  /* Legacy direct hex mappings (keep if needed, otherwise rely on var(--brand-*)) */
+  --color-brand-50: #f8ecea;
+  --color-brand-100: #f3ddda;
+  --color-brand-200: #e6beb8;
+  --color-brand-300: #d18e85;
+  --color-brand-400: #ba6053;
+  --color-brand-800: #5c1f18;
+  --color-brand-900: #451712;
+
+  --color-gold-400: #d2c2b8;
+  --color-gold-500: #cdbbad;
+  --color-gold-600: #a99486;
+
+  /* Dark mode aliases (can be simplified if using .dark class strategy properly) */
+  --color-dark-surface: var(--surface);
+  --color-dark-surface-alt: var(--surface-alt);
+  --color-dark-surface-elevated: var(--surface-elevated);
+  --color-dark-text-primary: var(--text-primary);
+  --color-dark-text-secondary: var(--text-secondary);
+  --color-dark-text-muted: var(--text-muted);
+  --color-dark-border: var(--border);
+  --color-dark-border-subtle: var(--border-subtle);
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}

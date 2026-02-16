@@ -1,0 +1,27 @@
+export const APP_ICON_NAMES = [
+  "Search",
+  "Sun",
+  "Moon",
+  "ArrowRight",
+  "Terminal",
+  "LineChart",
+  "Building2",
+  "Braces",
+  "Globe",
+  "Server",
+  "Code2",
+  "Palette",
+  "Atom",
+  "Sparkles",
+  "FileText",
+  "Camera",
+  "Calculator",
+  "Cpu",
+  "Copy",
+  "Check",
+  "WrapText",
+  "Hash",
+  "Menu",
+] as const;
+
+export type AppIconName = (typeof APP_ICON_NAMES)[number];

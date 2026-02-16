@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cyber Literati UI Kit - Light</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a43b2d",
+                        "primary-dark": "#8a2f23",
+                        "primary-light": "#d88c84",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1f1513",
+                        "parchment": "#fdfbf7",
+                        "parchment-darker": "#f2eee5",
+                        "ink": "#2c2423",
+                        "bronze": "#8c7b75",
+                        "bronze-light": "#bcaaa4",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "paper": "0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1)",
+                        "seal": "0 4px 6px -1px rgba(164, 59, 45, 0.2), 0 2px 4px -1px rgba(164, 59, 45, 0.1)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Paper Texture Effect */
+        .bg-texture-paper {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#d4c5b0 0.5px, transparent 0.5px), radial-gradient(#d4c5b0 0.5px, #fdfbf7 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 1;
+        }
+        
+        /* Subtle noise for a more organic feel */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .vertical-rl {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-ink font-display antialiased min-h-screen relative selection:bg-primary/20 selection:text-primary">
+<!-- Noise Overlay for Texture -->
+<div class="noise-overlay"></div>
+<div class="max-w-7xl mx-auto px-6 py-12 md:py-20 relative z-10">
+<!-- Header -->
+<header class="mb-16 border-b border-primary/10 pb-8 relative">
+<div class="absolute -top-4 -left-4 w-12 h-12 border-t-2 border-l-2 border-primary/20 rounded-tl-lg"></div>
+<div class="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-primary/20 rounded-br-lg"></div>
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-5xl md:text-6xl font-semibold tracking-tight text-ink mb-2">
+<span class="text-primary mr-2">❖</span> 亮色组件库
+                    </h1>
+<p class="text-xl text-bronze italic font-light">Cyber Literati UI Kit — Light Mode</p>
+</div>
+<div class="hidden md:block text-right">
+<p class="font-mono text-sm text-bronze/70">v1.0.2 / Parchment</p>
+<p class="font-display text-sm text-primary">System Status: Stable</p>
+</div>
+</div>
+</header>
+<!-- Main Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Sidebar Navigation (Concept) -->
+<div class="hidden lg:block lg:col-span-3 space-y-8">
+<nav class="sticky top-12">
+<div class="border-l border-primary/20 pl-6 space-y-4">
+<a class="block text-primary font-medium hover:translate-x-1 transition-transform" href="#">Controls &amp; Actions</a>
+<a class="block text-bronze hover:text-primary hover:translate-x-1 transition-transform" href="#">Typography &amp; Tags</a>
+<a class="block text-bronze hover:text-primary hover:translate-x-1 transition-transform" href="#">Data Inputs</a>
+<a class="block text-bronze hover:text-primary hover:translate-x-1 transition-transform" href="#">Cards &amp; Containers</a>
+<a class="block text-bronze hover:text-primary hover:translate-x-1 transition-transform" href="#">Navigation</a>
+</div>
+<div class="mt-12 p-6 bg-parchment-darker rounded-lg border border-primary/5">
+<h3 class="font-mono text-xs uppercase tracking-widest text-primary mb-3">Theme Switch</h3>
+<div class="flex items-center justify-between">
+<span class="text-sm">Mode</span>
+<!-- Custom Yin-Yang/Binary Toggle -->
+<button aria-label="Toggle Dark Mode" class="relative w-14 h-8 bg-parchment border border-bronze rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 flex items-center px-1">
+<div class="w-6 h-6 bg-ink rounded-full shadow-sm flex items-center justify-center transform transition-transform">
+<div class="w-1.5 h-1.5 bg-parchment rounded-full"></div>
+</div>
+</button>
+</div>
+</div>
+</nav>
+</div>
+<!-- Components Showcase -->
+<div class="lg:col-span-9 space-y-16">
+<!-- Section: Buttons -->
+<section>
+<div class="flex items-center gap-4 mb-8">
+<h2 class="text-3xl font-medium text-ink">Action Seals</h2>
+<div class="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Primary Buttons (Seals) -->
+<div class="space-y-6">
+<h3 class="font-mono text-xs uppercase text-bronze mb-4">Primary / Seal Style</h3>
+<div class="flex flex-wrap gap-4 items-center">
+<button class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded shadow-seal transition-all active:scale-95 flex items-center gap-2">
+<span class="material-icons text-lg">border_color</span>
+<span>Publish Post</span>
+</button>
+<button class="bg-primary hover:bg-primary-dark text-white w-10 h-10 rounded flex items-center justify-center shadow-seal transition-all active:scale-95">
+<span class="material-icons">add</span>
+</button>
+<button class="bg-primary/50 text-white/80 px-6 py-2.5 rounded cursor-not-allowed flex items-center gap-2">
+<span>Archived</span>
+</button>
+</div>
+<p class="text-sm text-bronze mt-2">Modeled after traditional vermilion ink stamps.</p>
+</div>
+<!-- Secondary Buttons (Bronze) -->
+<div class="space-y-6">
+<h3 class="font-mono text-xs uppercase text-bronze mb-4">Secondary / Outline</h3>
+<div class="flex flex-wrap gap-4 items-center">
+<button class="bg-transparent border border-bronze text-ink hover:border-primary hover:text-primary px-6 py-2.5 rounded transition-colors active:bg-primary/5">
+                                    Read Documentation
+                                </button>
+<button class="bg-transparent border border-bronze text-ink hover:border-primary hover:text-primary px-4 py-2 rounded transition-colors text-sm">
+                                    Cancel
+                                </button>
+</div>
+<p class="text-sm text-bronze mt-2">Elegant, thin borders reminiscent of metal bookmarks.</p>
+</div>
+</div>
+</section>
+<!-- Section: Inputs -->
+<section>
+<div class="flex items-center gap-4 mb-8">
+<h2 class="text-3xl font-medium text-ink">Calligraphy Inputs</h2>
+<div class="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white/50 p-8 rounded-xl border border-primary/5">
+<div class="space-y-6">
+<div class="group">
+<label class="block text-sm font-medium text-bronze mb-1 group-focus-within:text-primary transition-colors">Search Archive</label>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-bronze/50 px-0 py-2 text-ink placeholder-bronze/40 focus:ring-0 focus:border-primary transition-colors font-display text-lg" placeholder="请输入检索关键词..." type="text"/>
+<span class="material-icons absolute right-0 top-2 text-bronze/50">search</span>
+</div>
+</div>
+<div class="group">
+<label class="block text-sm font-medium text-bronze mb-1 group-focus-within:text-primary transition-colors">Author Name</label>
+<input class="w-full bg-transparent border-0 border-b border-bronze/50 px-0 py-2 text-ink focus:ring-0 focus:border-primary transition-colors font-display text-lg" type="text" value="Li Bai"/>
+</div>
+</div>
+<div class="space-y-6">
+<div class="group">
+<label class="block text-sm font-medium text-bronze mb-1 group-focus-within:text-primary transition-colors">System Configuration</label>
+<div class="flex items-center gap-3 mt-3">
+<label class="inline-flex items-center">
+<input checked="" class="form-checkbox text-primary border-bronze focus:ring-primary/20 rounded-sm w-4 h-4 bg-transparent" type="checkbox"/>
+<span class="ml-2 text-ink">Enable Syntax Highlighting</span>
+</label>
+</div>
+<div class="flex items-center gap-3 mt-2">
+<label class="inline-flex items-center">
+<input class="form-checkbox text-primary border-bronze focus:ring-primary/20 rounded-sm w-4 h-4 bg-transparent" type="checkbox"/>
+<span class="ml-2 text-ink">Auto-save Drafts</span>
+</label>
+</div>
+</div>
+<div class="pt-2">
+<label class="block text-sm font-medium text-bronze mb-2">Editor Theme</label>
+<div class="flex gap-4">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="form-radio text-primary border-bronze focus:ring-primary/20 bg-transparent" name="theme" type="radio"/>
+<span>Bamboo</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="form-radio text-primary border-bronze focus:ring-primary/20 bg-transparent" name="theme" type="radio"/>
+<span>Mist</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Tags & Typography -->
+<section>
+<div class="flex items-center gap-4 mb-8">
+<h2 class="text-3xl font-medium text-ink">Index &amp; Catalog</h2>
+<div class="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Tags -->
+<div class="space-y-6">
+<h3 class="font-mono text-xs uppercase text-bronze mb-4">Tech Catalog Tags</h3>
+<div class="flex flex-wrap gap-3">
+<span class="px-3 py-1 bg-parchment-darker border border-bronze/20 rounded text-sm font-mono text-primary hover:bg-white hover:border-primary/40 cursor-pointer transition-colors shadow-sm">
+                                    #Rust
+                                </span>
+<span class="px-3 py-1 bg-parchment-darker border border-bronze/20 rounded text-sm font-mono text-ink hover:bg-white hover:border-primary/40 cursor-pointer transition-colors shadow-sm">
+                                    #WebAssembly
+                                </span>
+<span class="px-3 py-1 bg-parchment-darker border border-bronze/20 rounded text-sm font-mono text-ink hover:bg-white hover:border-primary/40 cursor-pointer transition-colors shadow-sm">
+                                    #Algorithm
+                                </span>
+<span class="px-3 py-1 bg-primary/10 border border-primary/20 rounded text-sm font-mono text-primary cursor-pointer transition-colors shadow-sm">
+                                    #ActiveTag
+                                </span>
+</div>
+<div class="mt-8 p-4 bg-parchment-darker rounded border border-dashed border-bronze/30 relative">
+<div class="absolute -top-2.5 left-4 px-2 bg-parchment text-xs font-mono text-bronze">Code Snippet</div>
+<code class="font-mono text-sm text-ink block">
+<span class="text-primary">fn</span> <span class="text-yellow-700">main</span>() {<br/>
+                                      <span class="text-bronze">// A poetic greeting</span><br/>
+                                      println!(<span class="text-green-700">"Hello, World"</span>);<br/>
+                                    }
+                                </code>
+</div>
+</div>
+<!-- Typography Sample -->
+<div class="space-y-6">
+<h3 class="font-mono text-xs uppercase text-bronze mb-4">Typography Scales</h3>
+<div class="space-y-4 border-l-2 border-primary pl-6 py-2">
+<div>
+<h1 class="text-4xl font-semibold text-ink">Heading 1</h1>
+<p class="text-xs text-bronze font-mono mt-1">Newsreader / Semibold / 36px</p>
+</div>
+<div>
+<h2 class="text-2xl font-medium text-ink">Heading 2</h2>
+<p class="text-xs text-bronze font-mono mt-1">Newsreader / Medium / 24px</p>
+</div>
+<div>
+<p class="text-base text-ink leading-relaxed">
+                                        Body text follows the rhythm of classical prose. The contrast is kept soft, avoiding pure black on white, preferring ink on parchment.
+                                    </p>
+<p class="text-xs text-bronze font-mono mt-1">Newsreader / Regular / 16px</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Complex Component (Card) -->
+<section>
+<div class="flex items-center gap-4 mb-8">
+<h2 class="text-3xl font-medium text-ink">Article Card</h2>
+<div class="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Card 1 -->
+<div class="bg-white rounded-lg p-6 border border-bronze/10 shadow-paper hover:shadow-lg hover:border-primary/30 transition-all group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-2">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-xs font-mono rounded">Design</span>
+<span class="px-2 py-0.5 bg-parchment-darker text-bronze text-xs font-mono rounded">2023</span>
+</div>
+<span class="material-icons text-bronze/30 group-hover:text-primary transition-colors">bookmark_border</span>
+</div>
+<h3 class="text-xl font-bold text-ink mb-2 group-hover:text-primary transition-colors">The Digital Scholar's Desk</h3>
+<p class="text-bronze text-sm mb-6 line-clamp-2">
+                                Exploring how ancient organization methods can influence modern interface design patterns. From bamboo scrolls to infinite scrolling.
+                            </p>
+<div class="flex items-center justify-between border-t border-bronze/10 pt-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs text-primary font-bold">L</div>
+<span class="text-xs text-bronze">Lin Yutang</span>
+</div>
+<span class="text-xs font-mono text-bronze/60">5 min read</span>
+</div>
+</div>
+<!-- Card 2 (Image Variant) -->
+<div class="bg-white rounded-lg border border-bronze/10 shadow-paper hover:shadow-lg hover:border-primary/30 transition-all group cursor-pointer overflow-hidden flex flex-col">
+<div class="h-40 bg-gray-200 relative overflow-hidden">
+<img class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity filter sepia-[0.3]" data-alt="Traditional Chinese tea ceremony setup with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3wGwTh6iLnentmakc9IHMTZuz9_O04QPBZlYnKIaoAaMQQxQ4X9uwLaKobrpukmAmQ_ToRaibgx5aJbGlDoRplhxz9xMewStS_atiMhgyz7eKRORbmRLeju73nvmj3Qr_1NTEKqOFqvK4mDXUcWxoivkQL6xIcWhzWiVFEKrNLStOXSnupljijMXxgIVB4Q5vPndpbArO7xVITUYieeGRNn3BLpdXn9QMO0yJu3CFBwCG9Iu--PnuW9RDhgSKDbFGvS55nnu1W8c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4 text-white font-mono text-xs tracking-wider">VISUAL STUDY</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="text-xl font-bold text-ink mb-2 group-hover:text-primary transition-colors">Tea &amp; Typography</h3>
+<p class="text-bronze text-sm flex-1">
+                                    A deep dive into the meditative process of selecting typefaces.
+                                </p>
+<div class="mt-4 flex justify-end">
+<span class="text-primary text-sm font-medium flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                        Read <span class="material-icons text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-20 border-t border-primary/10 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center text-bronze/60 text-sm">
+<p>© 2023 Cyber Literati Design System.</p>
+<div class="flex gap-6 mt-4 md:mt-0 font-mono text-xs">
+<a class="hover:text-primary transition-colors" href="#">LICENSE</a>
+<a class="hover:text-primary transition-colors" href="#">GITHUB</a>
+<a class="hover:text-primary transition-colors" href="#">DOCS</a>
+</div>
+</footer>
+</div>
+<!-- Floating Action Button (Example) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-seal flex items-center justify-center hover:bg-primary-dark transition-all z-40 group">
+<span class="material-icons group-hover:rotate-90 transition-transform duration-300">settings</span>
+</button>
+</body></html>

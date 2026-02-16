@@ -1,0 +1,35 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# astro generated types & cache
+.astro/
+
+# environment variables
+.env
+.env.*
+
+# editor / OS
+.DS_Store
+*.swp
+*.swo
+.vscode/
+!.vscode/extensions.json
+.idea/
+
+# local AI tooling
+.agent/
+.cursor/
+.shared/
+
+# ui-diff & playwright outputs (local only)
+output/
+screenshots/
+
+# python cache
+__pycache__/
+
+# debug logs
+npm-debug.log*

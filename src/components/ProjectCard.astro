@@ -1,0 +1,41 @@
+---
+import Icon from "./ui/Icon.astro";
+import type { CollectionEntry } from "astro:content";
+import type { AppIconName } from "../lib/icons";
+
+interface Props {
+  project: CollectionEntry<"projects">["data"];
+}
+
+const { project } = Astro.props;
+---
+
+<article
+  class="group card-paper p-5 card-glow"
+>
+  <div class="mb-4 flex items-center justify-between">
+    <Icon
+      name={project.icon as AppIconName}
+      size={20}
+      class="text-text-muted transition-colors group-hover:text-brand-600"
+    />
+    <span class="ui-chip">
+      {project.version}
+    </span>
+  </div>
+
+  <h3 class="mb-2 text-base font-serif font-semibold text-text-primary">
+    {project.title}
+  </h3>
+  <p class="mb-4 line-clamp-3 text-xs font-sans leading-relaxed text-text-secondary">
+    {project.description}
+  </p>
+
+  <div class="flex gap-2">
+    {project.tags.map((tag) => (
+      <span class="tag-catalog">
+        {tag}
+      </span>
+    ))}
+  </div>
+</article>

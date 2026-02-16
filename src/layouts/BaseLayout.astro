@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import InkCursor from '../components/react/InkCursor';
+import { getEntry } from 'astro:content';
+
+const siteEntry = await getEntry('site', 'main');
+const siteData = siteEntry!.data;
+
+interface Props {
+  title: string;
+  description?: string;
+  showReadingProgress?: boolean;
+}
+
+const {
+  title,
+  description = siteData.defaultDescription,
+  showReadingProgress = false,
+} = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonicalURL} />
+    <title>{title} | {siteData.titleSuffix}</title>
+
+    <!-- Theme Bootstrap: prevent dark-mode white flash before CSS is ready -->
+    <style is:inline>
+      :root {
+        --surface-light: #f8f6f6;
+        --surface-dark: #1f1513;
+      }
+      html {
+        background-color: var(--surface-light);
+        color-scheme: light;
+      }
+      html.dark {
+        background-color: var(--surface-dark);
+        color-scheme: dark;
+      }
+    </style>
+
+    <!-- Run before external stylesheets to avoid flash -->
+    <script is:inline>
+      (function() {
+        const root = document.documentElement;
+        const storedTheme = localStorage.getItem('theme');
+        const isDark = storedTheme === 'dark';
+        const surfaceLight = '#f8f6f6';
+        const surfaceDark = '#1f1513';
+
+        root.classList.toggle('dark', isDark);
+        root.style.backgroundColor = isDark ? surfaceDark : surfaceLight;
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+
+        window.addEventListener(
+          'load',
+          () => {
+            root.dataset.themeReady = 'true';
+            root.style.backgroundColor = '';
+            root.style.colorScheme = '';
+          },
+          { once: true },
+        );
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX CSS (for LaTeX math rendering) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
+  </head>
+  <body class="relative min-h-screen bg-surface text-text-primary transition-colors duration-300 dark:bg-dark-surface dark:text-dark-text-primary">
+    {showReadingProgress && <div class="reading-progress" aria-hidden="true" />}
+    <InkCursor client:only="react" />
+    <slot name="nav" />
+
+    <main class="relative z-[1] min-h-screen">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

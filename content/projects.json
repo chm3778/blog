@@ -1,0 +1,26 @@
+[
+  {
+    "id": "term-ink",
+    "icon": "Terminal",
+    "version": "v2.0.1",
+    "title": "Term-Ink",
+    "description": "A highly configurable terminal emulator renderer focusing on typography and ligatures.",
+    "tags": ["Rust", "WGPU"]
+  },
+  {
+    "id": "fractal-gen",
+    "icon": "LineChart",
+    "version": "Beta",
+    "title": "Fractal Gen",
+    "description": "WebAssembly-powered fractal explorer allowing deep zooms into the Mandelbrot set.",
+    "tags": ["C++", "WASM"]
+  },
+  {
+    "id": "structura",
+    "icon": "Building2",
+    "version": "WIP",
+    "title": "Structura",
+    "description": "A minimalist documentation generator for complex software architectures.",
+    "tags": ["Go", "Templates"]
+  }
+]

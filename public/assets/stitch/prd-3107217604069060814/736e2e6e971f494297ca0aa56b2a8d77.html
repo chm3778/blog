@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>归档：技术栈分类 (Technical Categories) - The Archive</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&amp;family=Noto+Serif+SC:wght@300;400;600;700&amp;family=Lato:wght@400;700&amp;family=Fira+Code:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8B3A3A", // Traditional Chinese Cinnabar/Deep Red
+                        "background-light": "#F7F5F0", // Rice Paper White
+                        "background-dark": "#1c1e14",
+                        "accent": "#C4A484", // Light Brown/Gold
+                        "ink": "#2B2B2B", // Soft Black
+                        "stone": "#57534E", // Stone Grey
+                        "code-comment": "#868686",
+                        "paper-border": "#E5E0D5",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif SC", "serif"],
+                        "english": ["Cinzel Decorative", "serif"],
+                        "body": ["Noto Serif SC", "serif"],
+                        "meta": ["Lato", "sans-serif"],
+                        "mono": ["Fira Code", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "2px", "lg": "4px", "xl": "8px", "full": "9999px"},
+                    writingMode: {
+                        'vertical': 'vertical-rl',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .bg-texture {
+            background-color: #F7F5F0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+        .writing-vertical-rl {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .paper-shadow {
+            box-shadow: 2px 4px 12px rgba(43, 43, 43, 0.08);
+        }
+        .stamp-border {
+            border: 1px solid #E5E0D5;
+            padding: 10px;
+            background-color: #fff;
+            position: relative;
+        }
+        .stamp-border::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid #F0EAE0;
+            pointer-events: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .code-watermark {
+            font-family: 'Fira Code', monospace;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 10px;
+            line-height: 1.6;
+            color: rgba(43, 43, 43, 0.4);
+            pointer-events: none;
+            z-index: 10;
+            mix-blend-mode: multiply;
+        }
+        .group:hover .code-watermark {
+            opacity: 1;
+        }
+        .geo-icon {
+            stroke-width: 1.5;
+            stroke-linecap: square;
+        }
+    </style>
+</head>
+<body class="bg-texture font-display text-ink min-h-screen flex flex-col selection:bg-primary selection:text-white">
+<header class="sticky top-0 z-50 bg-[#F7F5F0]/95 backdrop-blur-sm border-b border-stone/10 transition-all duration-300">
+<div class="max-w-[1600px] mx-auto px-6 py-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 border border-primary flex items-center justify-center rounded-sm bg-white">
+<span class="font-display font-bold text-primary text-lg">技</span>
+</div>
+<div class="flex flex-col">
+<h1 class="font-english text-ink text-lg tracking-wider font-bold">TECH_ARCHIVE</h1>
+<span class="text-[10px] tracking-[0.2em] text-stone uppercase font-mono">:: System.Log</span>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-xs tracking-[0.15em] text-stone hover:text-primary transition-colors uppercase relative group py-2" href="#">
+                    首页 <span class="block text-[8px] font-mono mt-0.5 opacity-50">/root</span>
+<span class="absolute bottom-0 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="text-xs tracking-[0.15em] text-stone hover:text-primary transition-colors uppercase relative group py-2" href="#">
+                    技术栈 <span class="block text-[8px] font-mono mt-0.5 opacity-50">/stack</span>
+<span class="absolute bottom-0 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="text-xs tracking-[0.15em] text-primary font-bold border-b border-primary uppercase py-2" href="#">
+                    归档 <span class="block text-[8px] font-mono mt-0.5 opacity-50">/archive</span>
+</a>
+<a class="text-xs tracking-[0.15em] text-stone hover:text-primary transition-colors uppercase relative group py-2" href="#">
+                    关于 <span class="block text-[8px] font-mono mt-0.5 opacity-50">/about</span>
+<span class="absolute bottom-0 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="text-stone hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">terminal</span>
+</button>
+<button class="hidden md:flex border border-stone/30 px-4 py-1.5 hover:border-primary hover:text-primary transition-colors text-xs tracking-widest items-center gap-2 rounded-sm bg-white/50">
+<span>RSS订阅</span>
+<span class="w-1 h-1 bg-primary rounded-full animate-pulse"></span>
+</button>
+<button class="md:hidden text-stone">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-[1600px] mx-auto w-full flex flex-col md:flex-row relative">
+<aside class="w-full md:w-56 shrink-0 md:h-[calc(100vh-90px)] md:sticky md:top-[90px] md:border-r border-stone/10 z-20 py-12 px-6 flex flex-col">
+<div class="mb-12 hidden md:block">
+<div class="w-10 h-[2px] bg-primary mb-6"></div>
+<h2 class="font-display text-2xl text-ink leading-relaxed mb-2">技术栈<br/>分类</h2>
+<span class="font-mono text-[10px] text-stone tracking-widest uppercase block mb-1">Stack Categories</span>
+</div>
+<div class="hidden md:flex flex-1 gap-12 justify-center">
+<div class="writing-vertical-rl flex items-center gap-8 h-full min-h-[400px]">
+<a class="group relative py-4 px-2" href="#">
+<div class="absolute right-[-4px] top-0 bottom-0 w-[1px] bg-primary"></div>
+<span class="text-primary font-bold text-lg tracking-[0.3em] font-display">全部</span>
+<span class="font-mono text-[10px] text-primary/60 mt-3 rotate-90 transform origin-top-left translate-x-[14px]">ALL</span>
+</a>
+<a class="group relative py-4 px-2 hover:text-primary transition-colors opacity-60 hover:opacity-100" href="#">
+<span class="text-ink font-medium text-lg tracking-[0.3em] font-display">算法</span>
+<span class="font-mono text-[10px] text-stone/60 mt-3 rotate-90 transform origin-top-left translate-x-[14px]">ALGO</span>
+</a>
+<a class="group relative py-4 px-2 hover:text-primary transition-colors opacity-60 hover:opacity-100" href="#">
+<span class="text-ink font-medium text-lg tracking-[0.3em] font-display">架构</span>
+<span class="font-mono text-[10px] text-stone/60 mt-3 rotate-90 transform origin-top-left translate-x-[14px]">ARCH</span>
+</a>
+<a class="group relative py-4 px-2 hover:text-primary transition-colors opacity-60 hover:opacity-100" href="#">
+<span class="text-ink font-medium text-lg tracking-[0.3em] font-display">前端</span>
+<span class="font-mono text-[10px] text-stone/60 mt-3 rotate-90 transform origin-top-left translate-x-[14px]">FRONT</span>
+</a>
+<a class="group relative py-4 px-2 hover:text-primary transition-colors opacity-60 hover:opacity-100" href="#">
+<span class="text-ink font-medium text-lg tracking-[0.3em] font-display">后端</span>
+<span class="font-mono text-[10px] text-stone/60 mt-3 rotate-90 transform origin-top-left translate-x-[14px]">BACK</span>
+</a>
+</div>
+</div>
+<div class="md:hidden mb-8 overflow-x-auto pb-2 border-b border-stone/10 no-scrollbar">
+<div class="flex gap-6 min-w-max px-2">
+<a class="text-primary font-bold border-b border-primary pb-1" href="#">全部</a>
+<a class="text-stone hover:text-primary transition-colors" href="#">算法</a>
+<a class="text-stone hover:text-primary transition-colors" href="#">架构</a>
+<a class="text-stone hover:text-primary transition-colors" href="#">前端</a>
+<a class="text-stone hover:text-primary transition-colors" href="#">后端</a>
+</div>
+</div>
+<div class="hidden md:block mt-auto">
+<div class="w-6 h-6 border border-stone/20 flex items-center justify-center text-stone/40 text-[10px] font-mono">
+                {;}
+             </div>
+</div>
+</aside>
+<section class="flex-1 p-6 md:p-12 lg:p-16">
+<div class="flex flex-col items-end mb-16 border-b border-stone/10 pb-4">
+<span class="font-mono text-stone/60 text-xs tracking-[0.2em] uppercase mb-2">Current Context</span>
+<div class="flex items-center gap-4">
+<span class="text-sm text-stone font-mono tracking-widest text-[10px] border border-stone/20 px-1 py-0.5">dir: root/articles</span>
+<h2 class="text-3xl font-display text-ink tracking-widest">技术全览</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+<article class="group cursor-pointer flex flex-col gap-4">
+<div class="aspect-[3/4] stamp-border paper-shadow transition-transform duration-500 hover:-translate-y-2 relative">
+<div class="w-full h-full relative overflow-hidden bg-stone/5 flex items-center justify-center">
+<svg class="w-24 h-24 text-stone/30 geo-icon" fill="none" stroke="currentColor" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="30" stroke-dasharray="4 4"></circle>
+<path d="M50 20 L80 80 L20 80 Z" stroke-opacity="0.5"></path>
+<circle class="text-primary" cx="50" cy="50" fill="currentColor" r="4"></circle>
+</svg>
+<div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 border border-primary/10">
+<div class="code-watermark">
+                                function dfs(node) {<br/>
+                                  if (!node) return;<br/>
+                                  visit(node);<br/>
+                                  dfs(node.left);<br/>
+                                }
+                            </div>
+<div class="writing-vertical-rl h-full max-h-[80%] flex items-center z-20">
+<h3 class="font-display text-xl text-ink tracking-[0.3em] font-bold border-l border-primary pl-4 ml-2">图论基础</h3>
+<p class="font-display text-xs text-stone tracking-widest mt-4">深度优先 • 遍历</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start px-2">
+<div class="flex flex-col">
+<span class="font-mono text-[10px] tracking-widest text-primary mb-1">ALGO</span>
+<span class="font-mono text-xs text-stone/50">ID: 0x84</span>
+</div>
+<div class="writing-vertical-rl text-xs text-stone/70 h-12 tracking-widest border-r border-stone/20 pr-2 font-display">
+                        二〇二三年冬
+                    </div>
+</div>
+</article>
+<article class="group cursor-pointer flex flex-col gap-4">
+<div class="aspect-[3/4] stamp-border paper-shadow transition-transform duration-500 hover:-translate-y-2 relative">
+<div class="w-full h-full relative overflow-hidden bg-stone/5 flex items-center justify-center">
+<svg class="w-24 h-24 text-stone/30 geo-icon" fill="none" stroke="currentColor" viewBox="0 0 100 100">
+<rect height="50" stroke-opacity="0.6" width="50" x="25" y="25"></rect>
+<rect height="30" stroke-dasharray="2 2" width="30" x="35" y="35"></rect>
+<path d="M10 10 L30 30"></path>
+<path d="M90 90 L70 70"></path>
+</svg>
+<div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 border border-primary/10">
+<div class="code-watermark">
+                                interface Service {<br/>
+                                  connect(): void;<br/>
+                                  disconnect(): void;<br/>
+                                }
+                            </div>
+<div class="writing-vertical-rl h-full max-h-[80%] flex items-center z-20">
+<h3 class="font-display text-xl text-ink tracking-[0.3em] font-bold border-l border-primary pl-4 ml-2">微服务</h3>
+<p class="font-display text-xs text-stone tracking-widest mt-4">解耦 • 分布式</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start px-2">
+<div class="flex flex-col">
+<span class="font-mono text-[10px] tracking-widest text-primary mb-1">ARCH</span>
+<span class="font-mono text-xs text-stone/50">ID: 0x83</span>
+</div>
+<div class="writing-vertical-rl text-xs text-stone/70 h-12 tracking-widest border-r border-stone/20 pr-2 font-display">
+                        二〇二三年秋
+                    </div>
+</div>
+</article>
+<article class="group cursor-pointer flex flex-col gap-4">
+<div class="aspect-[3/4] stamp-border paper-shadow transition-transform duration-500 hover:-translate-y-2 relative">
+<div class="w-full h-full relative overflow-hidden bg-stone/5 flex items-center justify-center">
+<svg class="w-24 h-24 text-stone/30 geo-icon" fill="none" stroke="currentColor" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="35" stroke-opacity="0.4"></circle>
+<path d="M25 50 Q 50 20 75 50 T 125 50" stroke-width="1"></path>
+<rect class="text-primary/50" fill="currentColor" height="10" width="10" x="45" y="45"></rect>
+</svg>
+<div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 border border-primary/10">
+<div class="code-watermark">
+                                .component {<br/>
+                                  display: grid;<br/>
+                                  gap: 1rem;<br/>
+                                }
+                            </div>
+<div class="writing-vertical-rl h-full max-h-[80%] flex items-center z-20">
+<h3 class="font-display text-xl text-ink tracking-[0.3em] font-bold border-l border-primary pl-4 ml-2">界面美学</h3>
+<p class="font-display text-xs text-stone tracking-widest mt-4">CSS • 交互</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start px-2">
+<div class="flex flex-col">
+<span class="font-mono text-[10px] tracking-widest text-primary mb-1">FRONT</span>
+<span class="font-mono text-xs text-stone/50">ID: 0x82</span>
+</div>
+<div class="writing-vertical-rl text-xs text-stone/70 h-12 tracking-widest border-r border-stone/20 pr-2 font-display">
+                        二〇二三年夏
+                    </div>
+</div>
+</article>
+<article class="group cursor-pointer flex flex-col gap-4">
+<div class="aspect-[3/4] stamp-border paper-shadow transition-transform duration-500 hover:-translate-y-2 relative">
+<div class="w-full h-full relative overflow-hidden bg-stone/5 flex items-center justify-center">
+<svg class="w-24 h-24 text-stone/30 geo-icon" fill="none" stroke="currentColor" viewBox="0 0 100 100">
+<path d="M30 30 L70 30 L70 70 L30 70 Z" stroke-dasharray="4 2"></path>
+<path d="M30 30 L50 10 L90 10 L70 30" stroke-opacity="0.5"></path>
+<path d="M90 10 L90 50 L70 70" stroke-opacity="0.5"></path>
+</svg>
+<div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 border border-primary/10">
+<div class="code-watermark">
+                                SELECT * FROM<br/>
+                                users WHERE<br/>
+                                id = $1;
+                            </div>
+<div class="writing-vertical-rl h-full max-h-[80%] flex items-center z-20">
+<h3 class="font-display text-xl text-ink tracking-[0.3em] font-bold border-l border-primary pl-4 ml-2">数据持久化</h3>
+<p class="font-display text-xs text-stone tracking-widest mt-4">SQL • 存储</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start px-2">
+<div class="flex flex-col">
+<span class="font-mono text-[10px] tracking-widest text-primary mb-1">BACK</span>
+<span class="font-mono text-xs text-stone/50">ID: 0x81</span>
+</div>
+<div class="writing-vertical-rl text-xs text-stone/70 h-12 tracking-widest border-r border-stone/20 pr-2 font-display">
+                        二〇二三年春
+                    </div>
+</div>
+</article>
+<article class="group cursor-pointer flex flex-col gap-4">
+<div class="aspect-[3/4] stamp-border paper-shadow transition-transform duration-500 hover:-translate-y-2 relative">
+<div class="w-full h-full relative overflow-hidden bg-stone/5 flex items-center justify-center">
+<svg class="w-24 h-24 text-stone/30 geo-icon" fill="none" stroke="currentColor" viewBox="0 0 100 100">
+<path d="M50 10 L90 90 L10 90 Z"></path>
+<circle cx="50" cy="40" r="10" stroke-dasharray="2 2"></circle>
+<line stroke-opacity="0.3" x1="50" x2="50" y1="10" y2="90"></line>
+</svg>
+<div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 border border-primary/10">
+<div class="code-watermark">
+                                const dp = [];<br/>
+                                for(let i=0; i<n; i++)<br=""></n;>
+                                  dp[i] = 0;
+                            </div>
+<div class="writing-vertical-rl h-full max-h-[80%] flex items-center z-20">
+<h3 class="font-display text-xl text-ink tracking-[0.3em] font-bold border-l border-primary pl-4 ml-2">动态规划</h3>
+<p class="font-display text-xs text-stone tracking-widest mt-4">最优解 • 递推</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start px-2">
+<div class="flex flex-col">
+<span class="font-mono text-[10px] tracking-widest text-primary mb-1">ALGO</span>
+<span class="font-mono text-xs text-stone/50">ID: 0x80</span>
+</div>
+<div class="writing-vertical-rl text-xs text-stone/70 h-12 tracking-widest border-r border-stone/20 pr-2 font-display">
+                        二〇二二年冬
+                    </div>
+</div>
+</article>
+<article class="group cursor-pointer flex flex-col gap-4">
+<div class="aspect-[3/4] stamp-border paper-shadow transition-transform duration-500 hover:-translate-y-2 relative">
+<div class="w-full h-full relative overflow-hidden bg-stone/5 flex items-center justify-center">
+<svg class="w-24 h-24 text-stone/30 geo-icon" fill="none" stroke="currentColor" viewBox="0 0 100 100">
+<path d="M20 50 A 30 30 0 0 1 80 50 A 30 30 0 0 1 20 50" stroke-width="1.5"></path>
+<path d="M80 50 A 30 30 0 0 0 20 50" stroke-dasharray="4 4"></path>
+<rect height="10" width="10" x="45" y="45"></rect>
+</svg>
+<div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 border border-primary/10">
+<div class="code-watermark">
+                                FROM node:16<br/>
+                                WORKDIR /app<br/>
+                                COPY . .<br/>
+                                RUN npm install
+                            </div>
+<div class="writing-vertical-rl h-full max-h-[80%] flex items-center z-20">
+<h3 class="font-display text-xl text-ink tracking-[0.3em] font-bold border-l border-primary pl-4 ml-2">容器化</h3>
+<p class="font-display text-xs text-stone tracking-widest mt-4">Docker • 部署</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start px-2">
+<div class="flex flex-col">
+<span class="font-mono text-[10px] tracking-widest text-primary mb-1">DEVOPS</span>
+<span class="font-mono text-xs text-stone/50">ID: 0x7F</span>
+</div>
+<div class="writing-vertical-rl text-xs text-stone/70 h-12 tracking-widest border-r border-stone/20 pr-2 font-display">
+                        二〇二二年秋
+                    </div>
+</div>
+</article>
+</div>
+<div class="mt-24 pt-10 flex items-center justify-center relative">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-[1px] bg-primary/30"></div>
+<div class="absolute top-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rotate-45"></div>
+<div class="flex items-center gap-12 font-display text-sm tracking-widest">
+<a class="group flex items-center gap-3 text-stone hover:text-primary transition-colors disabled opacity-30 cursor-not-allowed" href="#">
+<span class="material-symbols-outlined text-sm">west</span>
+<span class="font-mono text-xs">prev()</span>
+</a>
+<div class="flex items-center gap-8 font-mono text-xs">
+<span class="text-primary font-bold border-b border-primary pb-1">1</span>
+<a class="text-stone/60 hover:text-primary transition-colors" href="#">2</a>
+<a class="text-stone/60 hover:text-primary transition-colors" href="#">3</a>
+<span class="text-stone/30">...</span>
+<a class="text-stone/60 hover:text-primary transition-colors" href="#">10</a>
+</div>
+<a class="group flex items-center gap-3 text-stone hover:text-primary transition-colors" href="#">
+<span class="font-mono text-xs">next()</span>
+<span class="material-symbols-outlined text-sm">east</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-[#F7F5F0] text-ink py-12 border-t border-stone/10 mt-12">
+<div class="max-w-[1400px] mx-auto px-6 flex flex-col items-center">
+<div class="w-8 h-8 border border-stone/30 flex items-center justify-center rounded-sm mb-6 text-stone/50">
+<span class="font-display text-xs">栈</span>
+</div>
+<p class="font-display text-stone/60 text-sm tracking-[0.2em] mb-2">ENGINEER'S ARCHIVE</p>
+<p class="text-[10px] text-stone/40 uppercase tracking-widest font-mono">© 2023 System.Exit(0)</p>
+</div>
+</footer>
+
+</body></html>

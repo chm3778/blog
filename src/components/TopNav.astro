@@ -1,0 +1,343 @@
+---
+import Magnetic from "./react/Magnetic";
+import Icon from "./ui/Icon.astro";
+import { getEntry } from "astro:content";
+
+const siteEntry = await getEntry("site", "main");
+const siteData = siteEntry!.data;
+
+type BrandMode = "literary" | "tech" | "minimal";
+
+interface Props {
+  brandMode?: BrandMode;
+  showRss?: boolean;
+  showSearch?: boolean;
+  showThemeToggle?: boolean;
+  showMenuToggle?: boolean;
+  showMobileNav?: boolean;
+  sticky?: boolean;
+}
+
+const {
+  brandMode = "literary",
+  showRss = false,
+  showSearch = true,
+  showThemeToggle = true,
+  showMenuToggle = false,
+  showMobileNav = true,
+  sticky = true,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+
+const navLinks = siteData.nav;
+
+const activeKey = navLinks.find((link) =>
+  link.href === "/" ? pathname === "/" : pathname.startsWith(link.href),
+)?.key;
+
+const brandMap = siteData.brand;
+
+const brand = brandMap[brandMode];
+---
+
+<header class:list={["ui-topbar z-40", sticky ? "sticky top-0" : "relative"]} style="view-transition-name: nav-bar">
+  <div class="mx-auto flex h-[74px] w-full max-w-[var(--container-max-width)] items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a href="/" class="inline-flex min-h-11 items-center gap-3 rounded-sm px-1 transition-colors hover:text-brand-600">
+      {brandMode === "literary" && (
+        <>
+          <span class="ui-panel flex h-8 w-8 items-center justify-center border-brand-500/45 bg-brand-500/10 text-xs font-semibold font-serif text-brand-600">
+            {brand.mark}
+          </span>
+          <span>
+            <span class="block text-base leading-none font-semibold tracking-[0.06em] font-serif text-text-primary">
+              {brand.title}
+            </span>
+            <span class="mt-1 block text-[9px] leading-none font-mono tracking-[0.18em] text-text-muted">
+              {brand.subtitle}
+            </span>
+          </span>
+        </>
+      )}
+
+      {brandMode === "tech" && (
+        <span class="text-sm font-mono tracking-[0.2em] text-text-primary uppercase">
+          {brand.title}
+        </span>
+      )}
+
+      {brandMode === "minimal" && (
+        <span class="text-xl font-serif tracking-[0.15em] text-text-primary">
+          {brand.title}
+        </span>
+      )}
+    </a>
+
+    <nav class="hidden items-center gap-9 md:flex" aria-label="主导航">
+      {navLinks.map((link) => {
+        const isActive = activeKey === link.key;
+        return (
+          <Magnetic client:idle strength={0.2} className="relative inline-flex items-center">
+            <a
+              href={link.href}
+              class:list={[
+                "nav-catalog group relative inline-flex min-h-11 items-center px-1 text-xs font-sans tracking-[0.18em] uppercase",
+                isActive
+                  ? "text-brand-600 dark:text-brand-400"
+                  : "text-text-secondary hover:text-text-primary",
+              ]}
+            >
+              <span class="flex flex-col items-center leading-none">
+                <span>{link.label}</span>
+                <span class="mt-1 text-[8px] font-mono tracking-[0.2em] opacity-60">/{link.labelEn}</span>
+              </span>
+              {isActive && <span class="absolute right-0 bottom-1 left-0 h-px bg-brand-600"></span>}
+            </a>
+          </Magnetic>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      {showSearch && (
+        <button
+          type="button"
+          data-open-search
+          aria-label="搜索"
+          class="btn-ghost inline-flex min-h-11 min-w-11 cursor-pointer rounded-md text-text-muted"
+        >
+          <Icon name="Search" size={16} />
+        </button>
+      )}
+
+      {showThemeToggle && (
+        <button
+          type="button"
+          data-toggle-theme
+          aria-label="切换主题"
+          class="theme-toggle cursor-pointer"
+        >
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb">
+              <span class="theme-toggle-icon theme-toggle-icon-moon">☾</span>
+              <span class="theme-toggle-icon theme-toggle-icon-sun">☀</span>
+            </span>
+          </span>
+        </button>
+      )}
+
+      {showRss && (
+        <a
+          href="/rss.xml"
+          class="btn-outline hidden min-h-11 rounded-md px-3 text-[10px] font-mono tracking-[0.12em] sm:inline-flex"
+        >
+          RSS订阅
+        </a>
+      )}
+
+      {showMenuToggle && (
+        <button
+          type="button"
+          aria-label="菜单"
+          class="btn-ghost inline-flex min-h-11 min-w-11 cursor-pointer rounded-md text-text-muted"
+        >
+          <Icon name="Menu" size={18} />
+        </button>
+      )}
+    </div>
+  </div>
+
+  {showMobileNav && (
+    <div class="border-t border-border/60 px-3 py-1 md:hidden dark:border-dark-border/60">
+      <nav class="flex items-center justify-between" aria-label="移动导航">
+        {navLinks.map((link) => {
+          const isActive = activeKey === link.key;
+          return (
+            <a
+              href={link.href}
+              class:list={[
+                "nav-catalog inline-flex min-h-11 items-center rounded-md px-2 text-xs font-sans tracking-[0.14em]",
+                isActive
+                  ? "text-brand-600 dark:text-brand-400"
+                  : "text-text-muted hover:text-text-primary",
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
+    </div>
+  )}
+</header>
+
+<script>
+  const SEARCH_SELECTOR = '[data-open-search]';
+  const THEME_SELECTOR = '[data-toggle-theme]';
+
+  function bindSearchTriggers() {
+    document.querySelectorAll<HTMLElement>(SEARCH_SELECTOR).forEach((button) => {
+      if (button.dataset.searchBound === 'true') return;
+      button.dataset.searchBound = 'true';
+      button.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-search'));
+      });
+    });
+  }
+
+  function bindThemeToggles() {
+    document.querySelectorAll<HTMLElement>(THEME_SELECTOR).forEach((button) => {
+      if (button.dataset.themeBound === 'true') return;
+      button.dataset.themeBound = 'true';
+      button.addEventListener('click', () => {
+        const toDark = !document.documentElement.classList.contains('dark');
+        runInkThemeTransition(button, toDark);
+      });
+    });
+  }
+
+  function applyTheme(toDark: boolean) {
+    document.documentElement.classList.toggle('dark', toDark);
+    localStorage.setItem('theme', toDark ? 'dark' : 'light');
+  }
+
+  function createInkOverlay(x: number, y: number, toDark: boolean, primaryScale: number, secondaryScale: number) {
+    const overlay = document.createElement('div');
+    overlay.className = 'theme-ink-overlay';
+    overlay.dataset.targetTheme = toDark ? 'dark' : 'light';
+    overlay.style.setProperty('--ink-x', `${x}px`);
+    overlay.style.setProperty('--ink-y', `${y}px`);
+    overlay.style.setProperty('--ink-scale-primary', String(primaryScale));
+    overlay.style.setProperty('--ink-scale-secondary', String(secondaryScale));
+
+    const base = document.createElement('span');
+    base.className = 'theme-ink-base';
+    const primary = document.createElement('span');
+    primary.className = 'theme-ink-blot theme-ink-blot-primary';
+    const secondary = document.createElement('span');
+    secondary.className = 'theme-ink-blot theme-ink-blot-secondary';
+    const mist = document.createElement('span');
+    mist.className = 'theme-ink-mist';
+
+    overlay.append(base, primary, secondary, mist);
+    return overlay;
+  }
+
+  function runInkThemeTransition(button: HTMLElement, toDark: boolean) {
+    const html = document.documentElement;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      applyTheme(toDark);
+      syncThemeToggleState();
+      return;
+    }
+
+    const rect = button.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+    const viewportW = window.innerWidth;
+    const viewportH = window.innerHeight;
+
+    const farthestDistance = Math.max(
+      Math.hypot(originX, originY),
+      Math.hypot(viewportW - originX, originY),
+      Math.hypot(originX, viewportH - originY),
+      Math.hypot(viewportW - originX, viewportH - originY),
+    );
+    const vmax = Math.max(viewportW, viewportH);
+    const coverageBuffer = 80;
+    const primaryBaseSize = (34 / 100) * vmax;
+    const secondaryBaseSize = (30 / 100) * vmax;
+    const primaryScale = Math.max(6.1, Number(((2 * (farthestDistance + coverageBuffer)) / primaryBaseSize).toFixed(2)));
+    const secondaryScale = Math.max(6.6, Number(((2 * (farthestDistance + coverageBuffer)) / secondaryBaseSize).toFixed(2)));
+
+    html.dataset.themeAnimating = 'true';
+    const overlay = createInkOverlay(originX, originY, toDark, primaryScale, secondaryScale);
+    document.body.append(overlay);
+
+    const primaryBlot = overlay.querySelector('.theme-ink-blot-primary');
+    if (primaryBlot instanceof HTMLElement) {
+      void primaryBlot.getBoundingClientRect();
+    } else {
+      void overlay.getBoundingClientRect();
+    }
+
+    const activateInkDiffusion = () => {
+      overlay.classList.add('is-active');
+    };
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(activateInkDiffusion);
+    });
+
+    let fadeStarted = false;
+    let fadeSafetyRemoveTimer = 0;
+
+    const startFade = () => {
+      if (fadeStarted) return;
+      fadeStarted = true;
+      overlay.classList.add('is-fade');
+      fadeSafetyRemoveTimer = window.setTimeout(() => finish(), 380);
+    };
+
+    const applyTimer = window.setTimeout(() => {
+      applyTheme(toDark);
+      syncThemeToggleState();
+    }, 230);
+
+    const onPrimaryTransitionEnd = (event: Event) => {
+      if (!(event instanceof TransitionEvent)) return;
+      if (event.target !== primaryBlot || event.propertyName !== 'transform') return;
+      primaryBlot?.removeEventListener('transitionend', onPrimaryTransitionEnd);
+      startFade();
+    };
+
+    if (primaryBlot instanceof HTMLElement) {
+      primaryBlot.addEventListener('transitionend', onPrimaryTransitionEnd);
+    }
+
+    const fadeFallbackTimer = window.setTimeout(() => startFade(), 700);
+
+    let emergencyRemoveTimer = 0;
+
+    const finish = () => {
+      if (overlay.dataset.done === 'true') return;
+      overlay.dataset.done = 'true';
+      window.clearTimeout(applyTimer);
+      window.clearTimeout(fadeFallbackTimer);
+      window.clearTimeout(fadeSafetyRemoveTimer);
+      window.clearTimeout(emergencyRemoveTimer);
+      if (primaryBlot instanceof HTMLElement) {
+        primaryBlot.removeEventListener('transitionend', onPrimaryTransitionEnd);
+      }
+      overlay.remove();
+      delete html.dataset.themeAnimating;
+    };
+
+    overlay.addEventListener('transitionend', (event) => {
+      if (event.target !== overlay) return;
+      if (event.propertyName === 'opacity' && overlay.classList.contains('is-fade')) {
+        finish();
+      }
+    });
+
+    emergencyRemoveTimer = window.setTimeout(finish, 1500);
+  }
+
+  function syncThemeToggleState() {
+    const isDark = document.documentElement.classList.contains('dark');
+    document.querySelectorAll<HTMLElement>(THEME_SELECTOR).forEach((button) => {
+      button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    });
+  }
+
+  bindSearchTriggers();
+  bindThemeToggles();
+  syncThemeToggleState();
+
+  document.addEventListener('astro:after-swap', () => {
+    bindSearchTriggers();
+    bindThemeToggles();
+    syncThemeToggleState();
+  });
+</script>

@@ -1,0 +1,220 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TopNav from "../components/TopNav.astro";
+import Icon from "../components/ui/Icon.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+import SearchModal from "../components/react/SearchModal";
+import { getCollection, getEntry } from "astro:content";
+import { buildTagStats, dedupeTags, getPrimaryTag, resolveTagIcon } from "../lib/tags";
+
+const archiveEntry = await getEntry("archivePage", "main");
+const pg = archiveEntry!.data;
+const currentYear = new Date().getFullYear();
+const allPosts = await getCollection("blog", ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const tagParam = Astro.url.searchParams.get("tag");
+const activeTag = tagParam ? decodeURIComponent(tagParam).trim() : null;
+
+const filteredPosts = activeTag
+  ? sortedPosts.filter((post) => dedupeTags(post.data.tags).includes(activeTag))
+  : sortedPosts;
+
+const tagStats = buildTagStats(sortedPosts.map((post) => post.data.tags));
+
+const patterns = ["pattern-landscape", "pattern-brocade", "pattern-zen", "pattern-dataflow"];
+const hueShifts = ["", "pattern-hue-1", "pattern-hue-2", "pattern-hue-3"];
+
+function hashCode(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+
+const archiveItems = filteredPosts.map((post, index) => {
+  const normalizedTags = dedupeTags(post.data.tags);
+  const primaryTag = getPrimaryTag(normalizedTags);
+  const displayTag = activeTag && normalizedTags.includes(activeTag) ? activeTag : primaryTag;
+  const slug = post.id.replace(/\.mdx?$/, "");
+  const h = hashCode(slug);
+
+  return {
+    slug,
+    title: post.data.title,
+    description: post.data.description,
+    tag: displayTag,
+    tags: normalizedTags,
+    icon: resolveTagIcon(displayTag),
+    idLabel: `0x${(0x80 + index).toString(16).toUpperCase()}`,
+    patternClass: `${patterns[h % patterns.length]} ${hueShifts[(h >> 2) % hueShifts.length]}`,
+  };
+});
+
+const visibleItems = archiveItems.slice(0, 12);
+---
+
+<BaseLayout title="档案">
+  <TopNav slot="nav" brandMode="tech" />
+  <SearchModal client:idle />
+
+  <section class="mx-auto w-full max-w-[1280px] px-4 pt-10 pb-20 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-12">
+      <aside class="border-r border-border/70 pr-6 dark:border-dark-border/70">
+        <ScrollReveal type="calligraphy">
+          <div class="mb-8">
+            <div class="mb-5 h-px w-10 bg-brand-500/60"></div>
+            <h1 class="text-4xl leading-[1.15] font-serif text-text-primary dark:text-dark-text-primary">
+              {pg.pageTitle[0]}<br />
+              {pg.pageTitle[1]}
+            </h1>
+            <p class="mt-4 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted dark:text-dark-text-muted">
+              {pg.pageSubtitle}
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <nav class="hidden space-y-7 py-4 lg:block" aria-label="标签过滤">
+          <ScrollReveal type="stagger" staggerIndex={0}>
+            <a
+              href="/archive"
+              class:list={[
+                "nav-catalog group relative flex min-h-11 items-center gap-3 text-sm font-serif tracking-[0.2em] transition-colors",
+                !activeTag
+                  ? "text-brand-600 dark:text-brand-400"
+                  : "text-text-secondary hover:text-text-primary dark:text-dark-text-secondary dark:hover:text-dark-text-primary",
+              ]}
+            >
+              {!activeTag && <span class="absolute -left-6 top-1/2 h-6 w-px -translate-y-1/2 bg-brand-600 dark:bg-brand-400"></span>}
+              <span class="text-[11px] font-mono">{pg.allTagChar}</span>
+              <span>{pg.allTagLabel}</span>
+            </a>
+          </ScrollReveal>
+
+          {tagStats.map((item, index) => {
+            const isActive = item.tag === activeTag;
+            return (
+              <ScrollReveal type="stagger" staggerIndex={index + 1}>
+                <a
+                  href={`/archive?tag=${encodeURIComponent(item.tag)}`}
+                  class:list={[
+                    "nav-catalog group relative flex min-h-11 items-center justify-between gap-3 text-sm font-serif tracking-[0.08em] transition-colors",
+                    isActive
+                      ? "text-brand-600 dark:text-brand-400"
+                      : "text-text-secondary hover:text-text-primary dark:text-dark-text-secondary dark:hover:text-dark-text-primary",
+                  ]}
+                >
+                  {isActive && <span class="absolute -left-6 top-1/2 h-6 w-px -translate-y-1/2 bg-brand-600 dark:bg-brand-400"></span>}
+                  <span class="truncate">{item.tag}</span>
+                  <span class="text-[10px] font-mono opacity-65">{item.count}</span>
+                </a>
+              </ScrollReveal>
+            );
+          })}
+        </nav>
+
+        <div class="mt-6 flex gap-3 overflow-x-auto border-t border-border/60 pt-4 pb-2 lg:hidden dark:border-dark-border/60">
+          <a
+            href="/archive"
+            class:list={[
+              "tag-catalog rounded-full border px-3 py-1 text-xs font-sans",
+              !activeTag
+                ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
+                : "border-border text-text-secondary dark:border-dark-border dark:text-dark-text-secondary",
+            ]}
+          >
+            {pg.allTagLabel}
+          </a>
+          {tagStats.map((item) => {
+            const isActive = item.tag === activeTag;
+            return (
+              <a
+                href={`/archive?tag=${encodeURIComponent(item.tag)}`}
+                class:list={[
+                  "tag-catalog rounded-full border px-3 py-1 text-xs font-sans whitespace-nowrap",
+                  isActive
+                    ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
+                    : "border-border text-text-secondary dark:border-dark-border dark:text-dark-text-secondary",
+                ]}
+              >
+                {item.tag}
+              </a>
+            );
+          })}
+        </div>
+      </aside>
+
+      <div>
+        <ScrollReveal type="fade-up">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-border/70 pb-4 dark:border-dark-border/70">
+            <span class="border border-border/70 px-2 py-1 text-[10px] font-mono tracking-[0.18em] text-text-muted dark:border-dark-border/70 dark:text-dark-text-muted">
+              {pg.dirLabel}
+            </span>
+            <div class="text-right">
+              <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted dark:text-dark-text-muted">{pg.contextLabel}</p>
+              <h2 class="mt-1 text-4xl font-serif tracking-[0.08em] text-text-primary dark:text-dark-text-primary">
+                {activeTag ? `#${activeTag}` : pg.defaultContext}
+              </h2>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        <div class="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          {visibleItems.map((item, index) => (
+            <ScrollReveal type="stagger" staggerIndex={index % 4}>
+              <a href={`/articles/${item.slug}`} class="group block" style={`view-transition-name: article-card-${item.slug}`}>
+                <div class="card-paper relative overflow-hidden p-2">
+                  <div class:list={["aspect-[3/4] border border-border-subtle dark:border-dark-border-subtle", item.patternClass]}></div>
+                  <div class="pointer-events-none absolute inset-0 flex items-center justify-center text-text-muted/65 transition-colors group-hover:text-brand-500 dark:text-dark-text-muted/65 dark:group-hover:text-brand-400">
+                    <Icon name={item.icon} size={68} strokeWidth={1.1} />
+                  </div>
+                </div>
+
+                <div class="mt-3 flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">
+                      {item.tag}
+                    </p>
+                    <p class="mt-1 text-[10px] font-mono tracking-[0.15em] text-text-muted dark:text-dark-text-muted">
+                      ID: {item.idLabel}
+                    </p>
+                  </div>
+
+                  <div class="writing-vertical-rl border-l border-border/70 pl-1 text-[10px] font-mono tracking-[0.14em] text-text-muted dark:border-dark-border/70 dark:text-dark-text-muted">
+                    {pg.indexLabel}
+                  </div>
+                </div>
+
+                <p class="mt-2 line-clamp-1 text-xs font-sans text-text-secondary dark:text-dark-text-secondary">
+                  {item.title}
+                </p>
+              </a>
+            </ScrollReveal>
+          ))}
+        </div>
+
+        <ScrollReveal type="fade-up">
+          <div class="mt-14 flex items-center justify-center gap-3 border-t border-border/60 pt-6 text-[11px] font-mono tracking-[0.2em] text-text-muted dark:border-dark-border/60 dark:text-dark-text-muted">
+            <span>共 {filteredPosts.length} {pg.statsArticleSuffix}</span>
+            <span class="opacity-50">&bull;</span>
+            <span>{tagStats.length} {pg.statsTagSuffix}</span>
+          </div>
+        </ScrollReveal>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border/70 px-4 py-10 text-center dark:border-dark-border/70 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1280px]">
+      <span class="inline-flex h-6 w-6 items-center justify-center border border-border/70 text-[10px] font-mono text-text-muted dark:border-dark-border/70 dark:text-dark-text-muted">
+        {pg.decorativeChar}
+      </span>
+      <p class="mt-4 text-[12px] font-serif tracking-[0.24em] text-text-secondary dark:text-dark-text-secondary">{pg.footerTitle}</p>
+      <p class="mt-1 text-[10px] font-mono tracking-[0.16em] text-text-muted dark:text-dark-text-muted">&copy; {currentYear} {pg.copyright}</p>
+    </div>
+  </section>
+</BaseLayout>

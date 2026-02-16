@@ -1,0 +1,293 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TopNav from "../components/TopNav.astro";
+import Icon from "../components/ui/Icon.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+import SearchModal from "../components/react/SearchModal";
+import { getCollection, getEntry } from "astro:content";
+import katex from "katex";
+import { buildTagStats, getPrimaryTag } from "../lib/tags";
+import HeroShader from "../components/react/HeroShader";
+import TiltCard from "../components/react/TiltCard";
+import type { AppIconName } from "../lib/icons";
+
+const indexEntry = await getEntry("indexPage", "main");
+const pg = indexEntry!.data;
+const currentYear = new Date().getFullYear();
+const projectEntries = await getCollection("projects");
+
+const gaussianFormula = katex.renderToString(
+  String.raw`\sum_{n=0}^{\infty} \frac{(-1)^n x^{2n}}{(2n)!}`,
+  { displayMode: false, throwOnError: false },
+);
+
+const allPosts = await getCollection("blog", ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const heroPost = sortedPosts[0];
+const leftPosts = sortedPosts.slice(1, 3);
+const centerPosts = sortedPosts.slice(0, 2);
+const sidePosts = sortedPosts.slice(2, 4);
+const topTags = buildTagStats(sortedPosts.map((post) => post.data.tags)).slice(0, 3);
+
+const artImages = [
+  "image-gradient-hero",
+  "image-gradient-dawn",
+  "image-gradient-gold",
+  "image-gradient-noir",
+  "image-gradient-mist",
+];
+
+function imageClass(index: number): string {
+  return artImages[index] ?? "image-gradient-hero";
+}
+
+const featuredProjects = projectEntries.slice(0, 3).map((e) => e.data);
+---
+
+<BaseLayout title="首页">
+  <HeroShader client:idle />
+  <TopNav slot="nav" brandMode="literary" showRss={false} />
+  <SearchModal client:idle />
+
+  <section class="mx-auto w-full max-w-[var(--container-max-width)] px-4 pt-10 pb-12 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-start gap-8 border-b border-border/70 pb-12 lg:grid-cols-[1fr_1.3fr] dark:border-dark-border/70">
+      <div>
+        <ScrollReveal type="fade-up">
+          <p class="mb-6 inline-flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.18em] text-text-muted dark:text-dark-text-muted">
+            <span class="h-px w-10 bg-border dark:bg-dark-border"></span>
+            {pg.hero.label}
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal type="calligraphy" delay={100}>
+          <h1 class="text-6xl leading-[1.05] font-serif text-text-primary dark:text-dark-text-primary" style="view-transition-name: hero-title">
+            {pg.hero.titleLine1}<br />
+            <span class="hero-brand-text text-brand-600 dark:text-brand-400">{pg.hero.titleHighlight}</span>
+          </h1>
+        </ScrollReveal>
+
+        <!-- Decorative brush stroke SVG -->
+        <svg class="brush-stroke-container mt-2 h-4 w-32 overflow-visible" viewBox="0 0 120 12" fill="none" aria-hidden="true">
+          <path
+            class="brush-stroke"
+            d="M2 8 C20 3, 40 10, 60 5 S100 9, 118 4"
+            stroke="var(--brand-500)"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            style="--stroke-length: 140"
+            opacity="0.5"
+          />
+        </svg>
+
+        <ScrollReveal type="fade-up" delay={200}>
+          <p class="mt-5 max-w-md text-base leading-relaxed font-sans text-pretty text-text-secondary dark:text-dark-text-secondary">
+            {pg.hero.subtitle}
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal type="fade-up" delay={300}>
+          <a
+            href={heroPost ? `/articles/${heroPost.id.replace(/\.mdx?$/, "")}` : "/archive"}
+            class="btn-seal mt-8 px-5 py-2 text-xs font-semibold font-sans tracking-[0.16em]"
+          >
+            {pg.hero.cta}
+            <Icon name="ArrowRight" size={14} />
+          </a>
+        </ScrollReveal>
+      </div>
+
+      <ScrollReveal type="ink-spread" delay={150}>
+        <div class="card-paper relative p-2">
+          <div class:list={["aspect-[16/10] w-full", imageClass(0)]}></div>
+          <div class="pointer-events-none absolute -bottom-4 -left-4 h-14 w-14 border border-border/70 dark:border-dark-border/70"></div>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-[var(--container-max-width)] px-4 pb-14 sm:px-6 lg:px-8">
+    <ScrollReveal type="calligraphy">
+      <div class="mb-8 flex items-end justify-between border-b border-border/70 pb-3 dark:border-dark-border/70">
+        <h2 class="text-4xl font-serif text-text-primary dark:text-dark-text-primary">{pg.recentPosts.title}</h2>
+        <div class="flex gap-4 text-[11px] font-sans tracking-[0.14em] text-text-secondary dark:text-dark-text-secondary">
+          <a href="/archive" class="text-brand-600 dark:text-brand-400">{pg.recentPosts.allLink}</a>
+          {topTags.map((tag) => (
+            <a href={`/archive?tag=${encodeURIComponent(tag.tag)}`} class="nav-catalog hover:text-text-primary dark:hover:text-dark-text-primary">
+              {tag.tag}
+            </a>
+          ))}
+        </div>
+      </div>
+    </ScrollReveal>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.36fr_0.64fr_0.3fr]">
+      <div class="space-y-6">
+        {leftPosts.map((post, index) => {
+          const href = `/articles/${post.id.replace(/\.mdx?$/, "")}`;
+          return (
+            <ScrollReveal type="stagger" staggerIndex={index}>
+              <article class="border-b border-border/50 pb-5 dark:border-dark-border/50">
+                <a href={href} class="block overflow-hidden border border-border/70 dark:border-dark-border/70">
+                  <div class:list={["aspect-[4/3] w-full transition-transform duration-300 hover:scale-[1.02]", imageClass(index + 1)]}></div>
+                </a>
+                <a href={href}>
+                  <h3 class="mt-3 text-2xl leading-tight font-serif text-text-primary transition-colors hover:text-brand-600 dark:text-dark-text-primary dark:hover:text-brand-400">
+                    {post.data.title}
+                  </h3>
+                </a>
+                <p class="mt-2 line-clamp-2 text-sm font-sans text-pretty text-text-secondary dark:text-dark-text-secondary">
+                  {post.data.description}
+                </p>
+                <a href={href} class="btn-ghost mt-3 inline-flex items-center gap-1 text-xs font-sans tracking-[0.15em] text-brand-600 dark:text-brand-400">
+                  {pg.recentPosts.readMore}
+                  <Icon name="ArrowRight" size={12} />
+                </a>
+              </article>
+            </ScrollReveal>
+          );
+        })}
+      </div>
+
+      <div class="space-y-7 border-r border-border/70 pr-0 lg:pr-8 dark:border-dark-border/70">
+        {centerPosts.map((post, index) => {
+          const href = `/articles/${post.id.replace(/\.mdx?$/, "")}`;
+          return (
+            <ScrollReveal type="stagger" staggerIndex={index}>
+              <article class="border-b border-border/50 pb-6 dark:border-dark-border/50">
+                <div class="mb-3 flex items-center gap-2 text-[10px] font-mono tracking-[0.16em] text-text-muted dark:text-dark-text-muted">
+                  <span>{post.data.date.toLocaleDateString("zh-CN")}</span>
+                  <span>&bull;</span>
+                  <span>{getPrimaryTag(post.data.tags)}</span>
+                </div>
+
+                <a href={href}>
+                  <h3 class="text-3xl leading-tight font-serif text-text-primary transition-colors hover:text-brand-600 dark:text-dark-text-primary dark:hover:text-brand-400" style={`view-transition-name: article-title-${post.id.replace(/\.mdx?$/, "")}`}>
+                    {post.data.title}
+                  </h3>
+                </a>
+
+                <p class="mt-3 line-clamp-2 text-sm leading-relaxed font-sans text-pretty text-text-secondary dark:text-dark-text-secondary">
+                  {post.data.description}
+                </p>
+
+                {index === 0 && (
+                  <div class="code-shell-dark mt-4 overflow-hidden border border-border/70 bg-surface-elevated dark:border-dark-border/70 dark:bg-dark-surface-elevated">
+                    <div class="flex items-center gap-2 border-b border-border/60 px-3 py-1.5 text-[10px] font-mono text-text-muted dark:border-dark-border/60 dark:text-dark-text-muted">
+                      <span class="text-brand-600 dark:text-brand-400">Func</span>
+                      <span>Silence()</span>
+                      <span class="text-brand-600 dark:text-brand-400">// return to simplicity</span>
+                    </div>
+                    <div class="px-3 py-2">
+                      <div class="katex-formula text-sm" set:html={gaussianFormula} />
+                    </div>
+                  </div>
+                )}
+              </article>
+            </ScrollReveal>
+          );
+        })}
+      </div>
+
+      <aside class="space-y-5">
+        <ScrollReveal type="ink-spread">
+          <div class="panel-paper p-4">
+            <h4 class="mb-2 text-base font-serif text-text-primary dark:text-dark-text-primary">{pg.announcement.title}</h4>
+            <p class="text-xs leading-relaxed font-sans text-text-secondary dark:text-dark-text-secondary">
+              {pg.announcement.content}
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {sidePosts.map((post, index) => {
+          const href = `/articles/${post.id.replace(/\.mdx?$/, "")}`;
+          return (
+            <ScrollReveal type="stagger" staggerIndex={index + 2}>
+              <article class="group">
+                <a href={href} class="block overflow-hidden border border-border/70 dark:border-dark-border/70">
+                  <div class:list={["aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.02]", imageClass(index + 3)]}></div>
+                </a>
+                <p class="mt-2 text-[10px] font-mono tracking-[0.16em] text-text-muted dark:text-dark-text-muted">
+                  {post.data.date.toLocaleDateString("zh-CN")}
+                </p>
+                <a href={href}>
+                  <h5 class="mt-1 text-lg leading-tight font-serif text-text-primary transition-colors group-hover:text-brand-600 dark:text-dark-text-primary dark:group-hover:text-brand-400">
+                    {post.data.title}
+                  </h5>
+                </a>
+              </article>
+            </ScrollReveal>
+          );
+        })}
+
+        <ScrollReveal type="fade-up" delay={400}>
+          <div class="ml-auto h-48 border-r border-border/70 pr-2 dark:border-dark-border/70">
+            <p class="writing-vertical-rl text-2xl leading-loose font-serif tracking-[0.2em] text-text-primary dark:text-dark-text-primary">{pg.decorativeText}</p>
+          </div>
+        </ScrollReveal>
+      </aside>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-[var(--container-max-width)] border-t border-border/70 px-4 pt-12 pb-10 sm:px-6 lg:px-8 dark:border-dark-border/70">
+    <ScrollReveal type="calligraphy">
+      <p class="mb-4 text-xl font-serif text-text-primary dark:text-dark-text-primary">{pg.projectsSection.title}</p>
+    </ScrollReveal>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {featuredProjects.map((project, index) => (
+        <ScrollReveal type="stagger" staggerIndex={index}>
+          <TiltCard client:visible href="/projects" className="card-paper min-h-36 p-3 transition-transform hover:-translate-y-0.5">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="tag-catalog">{project.tags[0]}</span>
+              <Icon name={project.icon as AppIconName} size={14} class="text-text-muted" />
+            </div>
+            <p class="text-base leading-tight font-serif text-text-primary">{project.title}</p>
+            <p class="mt-2 line-clamp-2 text-[11px] leading-relaxed font-sans text-text-secondary">
+              {project.description}
+            </p>
+            <p class="mt-2 text-[10px] font-mono tracking-[0.12em] text-brand-600 dark:text-brand-400">
+              {pg.projectsSection.readMore}
+            </p>
+          </TiltCard>
+        </ScrollReveal>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-border/70 px-4 py-8 dark:border-dark-border/70">
+    <div class="mx-auto flex w-full max-w-[var(--container-max-width)] flex-col gap-2 text-[10px] font-mono tracking-[0.14em] text-text-muted sm:flex-row sm:items-center sm:justify-between dark:text-dark-text-muted">
+      <p>&copy; {currentYear} {pg.copyright}</p>
+      <p class="text-brand-500/65">{pg.domain}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initBrushStrokes() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.brush-stroke').forEach((el) => {
+              el.classList.add('is-revealed');
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    document.querySelectorAll('.brush-stroke-container').forEach((el) => {
+      observer.observe(el);
+    });
+  }
+
+  initBrushStrokes();
+  document.addEventListener('astro:after-swap', initBrushStrokes);
+</script>

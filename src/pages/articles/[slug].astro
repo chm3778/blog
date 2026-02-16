@@ -1,0 +1,263 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TopNav from "../../components/TopNav.astro";
+import SearchModal from "../../components/react/SearchModal";
+import { getCollection, getEntry, render } from "astro:content";
+import { dedupeTags, getPrimaryTag } from "../../lib/tags";
+
+const siteEntry = await getEntry("site", "main");
+const siteData = siteEntry!.data;
+const currentYear = new Date().getFullYear();
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\.mdx?$/, "") },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const dateStr = post.data.date.toLocaleDateString("zh-CN", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+const tocItems = headings
+  .filter((heading) => heading.depth <= 3)
+  .map((heading) => ({
+    text: heading.text,
+    slug: heading.slug,
+    pl: (heading.depth - 2) * 12,
+  }));
+
+const tags = dedupeTags(post.data.tags);
+const primaryTag = getPrimaryTag(tags);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} showReadingProgress={true}>
+  <TopNav slot="nav" brandMode="minimal" sticky={false} />
+  <SearchModal client:idle />
+
+  <article class="mx-auto w-full max-w-[var(--container-max-width)] px-4 pt-20 pb-12 lg:px-8 lg:pt-12">
+    <header class="mx-auto max-w-4xl mb-12 text-center">
+      <div class="mb-6 flex items-center justify-center gap-3">
+        <a
+          href={`/archive?tag=${encodeURIComponent(primaryTag)}`}
+          class="tag-live"
+        >
+          {primaryTag}
+        </a>
+        <span class="text-xs font-mono text-text-muted dark:text-dark-text-muted">{dateStr}</span>
+      </div>
+
+      <h1 class="text-balance mb-6 text-3xl leading-tight font-bold font-serif text-text-primary dark:text-dark-text-primary md:text-5xl" style={`view-transition-name: article-title-${post.id.replace(/\.mdx?$/, "")}`}>
+        {post.data.title}
+      </h1>
+
+      <p class="mx-auto max-w-2xl text-base leading-relaxed font-sans text-text-secondary dark:text-dark-text-secondary md:text-lg">
+        {post.data.description}
+      </p>
+
+      {tags.length > 0 && (
+        <div class="mt-6 flex flex-wrap justify-center gap-2">
+          {tags.map((tag) => (
+            <a
+              href={`/archive?tag=${encodeURIComponent(tag)}`}
+              class="tag-catalog hover:text-brand-600"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="mx-auto flex max-w-5xl gap-12">
+      {tocItems.length > 0 && (
+        <aside class="hidden w-56 shrink-0 lg:block">
+          <nav class="sticky top-24">
+            <h4 class="mb-4 text-xs font-sans uppercase tracking-[0.2em] text-text-muted dark:text-dark-text-muted">{siteData.article.tocTitle}</h4>
+            <ul class="space-y-2 border-l border-border pl-4 dark:border-dark-border">
+              {tocItems.map((item) => (
+                <li style={`padding-left:${item.pl}px`}>
+                  <a
+                    href={`#${item.slug}`}
+                    class="nav-catalog block py-0.5 text-xs leading-relaxed font-sans text-text-muted transition-colors hover:text-brand-600 dark:text-dark-text-muted dark:hover:text-brand-400"
+                  >
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )}
+
+      <div class="min-w-0 flex-1">
+        <div class="article-prose prose prose-lg max-w-none font-serif">
+          <Content />
+        </div>
+      </div>
+    </div>
+
+    <footer class="mx-auto max-w-4xl panel-paper mt-16 p-5">
+      <div class="flex items-center gap-4">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-500/10 text-lg font-bold font-serif text-brand-600 dark:bg-brand-500/20 dark:text-brand-400">
+          {siteData.article.authorInitial}
+        </div>
+        <div>
+          <p class="text-sm font-semibold font-serif text-text-primary dark:text-dark-text-primary">{siteData.article.authorName}</p>
+          <p class="text-xs font-sans text-text-muted dark:text-dark-text-muted">{siteData.article.authorBio}</p>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+  <section slot="footer" class="border-t border-border/60 px-4 py-5 dark:border-dark-border/60">
+    <div class="mx-auto flex w-full max-w-[var(--container-max-width)] items-center justify-between text-[10px] font-mono tracking-[0.14em] text-text-muted dark:text-dark-text-muted">
+      <p>&copy; {currentYear} {siteData.article.copyright}</p>
+      <p>{siteData.article.slogan}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const CODE_BLOCK_SELECTOR = '.article-prose pre.astro-code';
+
+  function setButtonLabel(button, label) {
+    const labelNode = button.querySelector('.code-action-label');
+    if (labelNode instanceof HTMLElement) {
+      labelNode.textContent = label;
+      return;
+    }
+    button.textContent = label;
+  }
+
+  function createButton(config) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-action';
+    button.dataset.codeAction = config.action;
+    button.dataset.defaultLabel = config.label;
+    button.setAttribute('aria-label', config.ariaLabel);
+    const labelNode = document.createElement('span');
+    labelNode.className = 'code-action-label';
+    labelNode.textContent = config.label;
+    button.append(labelNode);
+    return button;
+  }
+
+  function resolveLanguage(pre) {
+    const direct = pre.getAttribute('data-language');
+    if (direct && direct.trim()) return direct.trim();
+
+    const classHit = pre.className.match(/language-([a-z0-9+-]+)/i);
+    if (classHit?.[1]) return classHit[1];
+
+    return 'code';
+  }
+
+  function enhanceCodeBlocks(root = document) {
+    root.querySelectorAll(CODE_BLOCK_SELECTOR).forEach((pre) => {
+      if (pre.closest('.code-shell')) return;
+
+      const language = resolveLanguage(pre).toUpperCase();
+      const shell = document.createElement('div');
+      shell.className = 'code-shell code-shell-dark';
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'code-toolbar';
+
+      const meta = document.createElement('div');
+      meta.className = 'code-toolbar-meta';
+      meta.innerHTML = `<span>${language}</span>`;
+
+      const actions = document.createElement('div');
+      actions.className = 'code-toolbar-actions';
+      actions.append(
+        createButton({ action: 'copy', ariaLabel: '复制代码', label: '复制' }),
+        createButton({ action: 'wrap', ariaLabel: '切换自动换行', label: '换行' }),
+      );
+
+      toolbar.append(meta, actions);
+      pre.parentNode?.insertBefore(shell, pre);
+      shell.append(toolbar, pre);
+    });
+  }
+
+  async function copyText(content) {
+    if (!navigator.clipboard?.writeText) {
+      throw new Error('Clipboard API is unavailable');
+    }
+
+    await navigator.clipboard.writeText(content);
+  }
+
+  async function handleCopy(button) {
+    const shell = button.closest('.code-shell');
+    const pre = shell?.querySelector('pre.astro-code');
+    if (!(pre instanceof HTMLElement)) return;
+
+    const codeNode = pre.querySelector('code');
+    const payload = codeNode?.textContent ?? pre.innerText;
+
+    try {
+      await copyText(payload);
+      button.dataset.state = 'done';
+      setButtonLabel(button, '已复制');
+      window.setTimeout(() => {
+        button.dataset.state = '';
+        setButtonLabel(button, button.dataset.defaultLabel || '复制');
+      }, 1500);
+    } catch {
+      button.dataset.state = '';
+      setButtonLabel(button, '失败');
+      window.setTimeout(() => {
+        setButtonLabel(button, button.dataset.defaultLabel || '复制');
+      }, 1200);
+    }
+  }
+
+  function handleWrap(button) {
+    const shell = button.closest('.code-shell');
+    if (!(shell instanceof HTMLElement)) return;
+    shell.classList.toggle('is-wrapped');
+
+    const wrapped = shell.classList.contains('is-wrapped');
+    button.dataset.state = wrapped ? 'done' : '';
+    setButtonLabel(button, wrapped ? '取消换行' : '换行');
+  }
+
+  function bindCodeBlockDelegation() {
+    if (document.body.dataset.codeToolBound === 'true') return;
+    document.body.dataset.codeToolBound = 'true';
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+
+      const button = target.closest('button[data-code-action]');
+      if (!(button instanceof HTMLButtonElement)) return;
+
+      const action = button.dataset.codeAction;
+      if (action === 'copy') {
+        void handleCopy(button);
+      }
+      if (action === 'wrap') {
+        handleWrap(button);
+      }
+    });
+  }
+
+  enhanceCodeBlocks();
+  bindCodeBlockDelegation();
+
+  document.addEventListener('astro:after-swap', () => {
+    enhanceCodeBlocks();
+    bindCodeBlockDelegation();
+  });
+</script>

@@ -1,0 +1,49 @@
+---
+title: "鎏金碎片：动态规划的修复术"
+description: "当金箔开始剥落，底下的历史便显露真容。这是关于记忆与修复的隐喻。"
+date: 2024-08-05
+tags: ["动态规划", "算法优化", "复杂度分析"]
+featured: false
+---
+
+在古董修复的世界里，有一种日本传统技艺叫做**金缮**（きんつぎ）——用金漆修补破碎的陶瓷。修复后的器物不仅不掩饰裂痕，反而以金色将其点亮，使缺陷成为美的一部分。
+
+动态规划，某种意义上，就是算法世界的金缮术。
+
+## 记忆化：从碎片到完整
+
+动态规划的核心是**记忆化**——将已经计算过的子问题结果保存起来，避免重复计算：
+
+```typescript
+function knapsack(
+  weights: number[],
+  values: number[],
+  capacity: number,
+): number {
+  const n = weights.length;
+  const dp: number[][] = Array.from({ length: n + 1 }, () =>
+    new Array(capacity + 1).fill(0),
+  );
+
+  for (let i = 1; i <= n; i++) {
+    for (let w = 0; w <= capacity; w++) {
+      if (weights[i - 1] <= w) {
+        dp[i][w] = Math.max(
+          dp[i - 1][w],
+          dp[i - 1][w - weights[i - 1]] + values[i - 1],
+        );
+      } else {
+        dp[i][w] = dp[i - 1][w];
+      }
+    }
+  }
+
+  return dp[n][capacity];
+}
+```
+
+## 最优子结构的美学
+
+每一个最优解都包含着子问题的最优解——这是动态规划最优美的性质。就像完美的建筑总是由若干完美的细节组成。
+
+> 修复不是为了回到从前，而是为了让未来变得更美。—— 金缮哲学

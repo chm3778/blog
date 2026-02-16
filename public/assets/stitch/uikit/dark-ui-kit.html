@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dark UI Kit - Cyber Literati</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a53a2c",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1f1413", // Ink Black
+                        "seal-red": "#a53a2c",
+                        "moonlight": "#e0e0e0",
+                        "bronze": "#cdbbad",
+                        "charcoal": "#2c2423",
+                        "gold-muted": "#8c7b75",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem", "sm": "0.125rem"},
+                    boxShadow: {
+                        'glow': '0 0 10px rgba(205, 187, 173, 0.1)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Subtle paper grain texture overlay */
+        .bg-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50;
+            opacity: 0.4;
+            mix-blend-mode: overlay;
+        }
+        
+        /* Custom scrollbar for code block */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #2c2423; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #4a3e3c; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #5d4e4c; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-moonlight font-display min-h-screen selection:bg-primary/30 selection:text-white transition-colors duration-300">
+<div class="bg-texture"></div>
+<div class="container mx-auto px-6 py-12 max-w-6xl relative z-10">
+<!-- Header -->
+<header class="mb-16 border-b border-primary/20 pb-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<h1 class="text-5xl md:text-6xl font-light tracking-tight mb-2 text-white">暗色组件库</h1>
+<p class="text-xl text-bronze italic opacity-80 font-light">Dark UI Kit — Variant 2/2</p>
+</div>
+<div class="text-right hidden md:block">
+<p class="text-sm text-gold-muted uppercase tracking-widest mb-1">Theme Configuration</p>
+<p class="text-base text-moonlight">Ink Black · Seal Red · Bronze</p>
+</div>
+</div>
+<p class="mt-6 max-w-2xl text-lg text-gray-400 font-light leading-relaxed">
+                A unified design language for the modern scholar-coder. This interface explores the intersection of traditional ink aesthetics and functional software engineering, optimized for low-light environments.
+            </p>
+</header>
+<!-- Component Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Interactive Elements -->
+<div class="lg:col-span-7 space-y-16">
+<!-- Section: Buttons -->
+<section>
+<div class="flex items-center gap-2 mb-6 text-gold-muted text-sm uppercase tracking-widest border-l-2 border-primary pl-3">
+<span>01. Interactive</span>
+<span class="w-12 h-px bg-primary/30"></span>
+<span>Buttons</span>
+</div>
+<div class="p-8 rounded-lg bg-charcoal/30 border border-white/5 space-y-8 backdrop-blur-sm">
+<!-- Primary Row -->
+<div class="flex flex-wrap items-center gap-6">
+<button class="bg-primary hover:bg-red-700 text-white px-8 py-3 rounded text-lg transition-all shadow-lg hover:shadow-primary/20 flex items-center gap-2 group">
+<span class="material-icons text-sm opacity-70 group-hover:rotate-12 transition-transform">fingerprint</span>
+<span>Confirm Action</span> <!-- 确认 -->
+</button>
+<button class="bg-primary/90 hover:bg-primary text-white px-6 py-2 rounded text-sm transition-all shadow-md">
+                                Save Changes
+                            </button>
+<button aria-label="Add" class="bg-primary hover:bg-red-700 text-white w-12 h-12 rounded flex items-center justify-center transition-all shadow-md">
+<span class="material-icons">add</span>
+</button>
+</div>
+<!-- Secondary Row -->
+<div class="flex flex-wrap items-center gap-6">
+<button class="bg-transparent border border-moonlight/30 hover:border-moonlight text-moonlight hover:text-white hover:bg-white/5 px-8 py-3 rounded text-lg transition-all">
+                                Cancel
+                            </button>
+<button class="bg-transparent border border-moonlight/20 hover:border-moonlight/60 text-moonlight/80 hover:text-white px-6 py-2 rounded text-sm transition-all">
+                                View Documentation
+                            </button>
+<button aria-label="More" class="bg-transparent border border-moonlight/20 hover:border-moonlight/60 text-moonlight w-10 h-10 rounded flex items-center justify-center transition-all">
+<span class="material-icons text-sm">more_horiz</span>
+</button>
+</div>
+<!-- Ghost/Text Row -->
+<div class="flex flex-wrap items-center gap-8 pt-2">
+<button class="text-gold-muted hover:text-bronze underline decoration-primary/50 underline-offset-4 hover:decoration-primary transition-all text-base">
+                                Read more →
+                            </button>
+<button class="text-gold-muted hover:text-white transition-colors text-sm flex items-center gap-1">
+<span class="material-icons text-xs">history</span>
+                                View History
+                            </button>
+</div>
+</div>
+</section>
+<!-- Section: Inputs -->
+<section>
+<div class="flex items-center gap-2 mb-6 text-gold-muted text-sm uppercase tracking-widest border-l-2 border-primary pl-3">
+<span>02. Data Entry</span>
+<span class="w-12 h-px bg-primary/30"></span>
+<span>Inputs</span>
+</div>
+<div class="p-8 rounded-lg bg-charcoal/30 border border-white/5 space-y-10 backdrop-blur-sm">
+<!-- Standard Input -->
+<div class="group relative">
+<input class="peer block w-full bg-transparent border-0 border-b border-gold-muted/40 text-moonlight py-2 px-0 focus:ring-0 focus:border-primary placeholder-transparent transition-colors duration-300 font-light text-lg" id="archive-search" placeholder=" " type="text"/>
+<label class="absolute left-0 -top-3.5 text-gold-muted text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gold-muted/60 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-sm cursor-text" for="archive-search">
+                                Search Archives...
+                            </label>
+<span class="absolute right-0 top-2 text-gold-muted/40 material-icons">search</span>
+</div>
+<!-- Grid of Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="group relative">
+<input class="peer block w-full bg-transparent border-0 border-b border-gold-muted/40 text-moonlight py-2 px-0 focus:ring-0 focus:border-primary placeholder-transparent transition-colors" id="email" placeholder=" " type="email"/>
+<label class="absolute left-0 -top-3.5 text-gold-muted text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gold-muted/60 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-sm" for="email">
+                                    Scholar ID / Email
+                                </label>
+</div>
+<div class="group relative">
+<select class="peer block w-full bg-transparent border-0 border-b border-gold-muted/40 text-moonlight py-2 px-0 focus:ring-0 focus:border-primary transition-colors appearance-none cursor-pointer" id="category">
+<option class="bg-background-dark text-gray-400">Select Category</option>
+<option class="bg-background-dark">Algorithms</option>
+<option class="bg-background-dark">Philosophy</option>
+<option class="bg-background-dark">Poetry</option>
+</select>
+<label class="absolute left-0 -top-3.5 text-primary text-sm" for="category">
+                                    Category
+                                </label>
+<span class="absolute right-0 top-2 text-gold-muted/40 material-icons pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Text Area -->
+<div class="group relative pt-4">
+<textarea class="peer block w-full bg-transparent border-0 border-b border-gold-muted/40 text-moonlight py-2 px-0 focus:ring-0 focus:border-primary placeholder-transparent transition-colors resize-none custom-scrollbar" id="notes" placeholder=" " rows="3"></textarea>
+<label class="absolute left-0 top-0.5 text-gold-muted text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gold-muted/60 peer-placeholder-shown:top-6 peer-focus:top-0.5 peer-focus:text-primary peer-focus:text-sm" for="notes">
+                                Margin Notes (批注)
+                            </label>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Info & Code -->
+<div class="lg:col-span-5 space-y-16">
+<!-- Section: Tags -->
+<section>
+<div class="flex items-center gap-2 mb-6 text-gold-muted text-sm uppercase tracking-widest border-l-2 border-primary pl-3">
+<span>03. Categorization</span>
+<span class="w-12 h-px bg-primary/30"></span>
+<span>Tags</span>
+</div>
+<div class="p-8 rounded-lg bg-charcoal/30 border border-white/5 backdrop-blur-sm">
+<div class="flex flex-wrap gap-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-charcoal/80 text-bronze border border-bronze/20 shadow-glow uppercase tracking-wider">
+                                Rust
+                            </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-charcoal/80 text-bronze border border-bronze/20 shadow-glow uppercase tracking-wider">
+                                Typography
+                            </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-charcoal/80 text-bronze border border-bronze/20 shadow-glow uppercase tracking-wider">
+                                System Design
+                            </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-charcoal/80 text-bronze border border-bronze/20 shadow-glow uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-2 animate-pulse"></span>
+                                Live
+                            </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-charcoal/80 text-gray-500 border border-gray-700 uppercase tracking-wider">
+                                Deprecated
+                            </span>
+</div>
+</div>
+</section>
+<!-- Section: Code Snippet -->
+<section>
+<div class="flex items-center gap-2 mb-6 text-gold-muted text-sm uppercase tracking-widest border-l-2 border-primary pl-3">
+<span>04. Syntax</span>
+<span class="w-12 h-px bg-primary/30"></span>
+<span>Code Block</span>
+</div>
+<div class="rounded-lg overflow-hidden border border-white/10 shadow-2xl bg-[#151010]">
+<!-- Code Header -->
+<div class="flex items-center justify-between px-4 py-2 bg-charcoal/50 border-b border-white/5">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-primary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-gold-muted/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-white/20"></div>
+</div>
+<span class="text-xs text-gray-500 font-mono">poetry_generator.js</span>
+</div>
+<!-- Code Body -->
+<div class="p-5 font-mono text-sm leading-relaxed overflow-x-auto custom-scrollbar">
+<pre><code><span class="text-gray-500 italic">// The scholar writes code as poetry</span>
+<span class="text-purple-400">const</span> <span class="text-blue-300">compose</span> <span class="text-moonlight">=</span> <span class="text-gold-muted">(</span><span class="text-orange-300">ink</span><span class="text-moonlight">,</span> <span class="text-orange-300">paper</span><span class="text-gold-muted">)</span> <span class="text-moonlight">=&gt;</span> <span class="text-gold-muted">{</span>
+  <span class="text-purple-400">if</span> <span class="text-gold-muted">(</span><span class="text-moonlight">!</span><span class="text-orange-300">ink</span><span class="text-gold-muted">)</span> <span class="text-purple-400">return</span> <span class="text-green-400">"Silence"</span><span class="text-moonlight">;</span>
+  
+  <span class="text-primary italic">/* 
+   * Apply seal to the document
+   * verifying authenticity
+   */</span>
+  <span class="text-purple-400">return</span> <span class="text-blue-300">seal</span><span class="text-gold-muted">(</span>
+    <span class="text-orange-300">ink</span> <span class="text-moonlight">+</span> <span class="text-orange-300">paper</span><span class="text-moonlight">,</span> 
+    <span class="text-green-400">'#A53A2C'</span>
+  <span class="text-gold-muted">)</span><span class="text-moonlight">;</span>
+<span class="text-gold-muted">}</span>;</code></pre>
+</div>
+</div>
+</section>
+<!-- Section: Typography Preview -->
+<section>
+<div class="flex items-center gap-2 mb-6 text-gold-muted text-sm uppercase tracking-widest border-l-2 border-primary pl-3">
+<span>05. Typography</span>
+<span class="w-12 h-px bg-primary/30"></span>
+<span>Newsreader</span>
+</div>
+<div class="space-y-6">
+<div>
+<span class="text-xs text-gold-muted uppercase tracking-widest mb-1 block">Display H1</span>
+<h1 class="text-4xl text-white font-normal">The Quick Brown Fox</h1>
+</div>
+<div>
+<span class="text-xs text-gold-muted uppercase tracking-widest mb-1 block">Heading H3</span>
+<h3 class="text-2xl text-bronze font-normal italic">Jumps over the lazy dog.</h3>
+</div>
+<div>
+<span class="text-xs text-gold-muted uppercase tracking-widest mb-1 block">Body Text</span>
+<p class="text-base text-gray-400 leading-7">
+                                Ancient characters meet digital logic. The serene interface allows for deep focus, stripping away the unnecessary noise of the modern web to reveal the core truth of the data.
+                            </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Decorative Footer Element -->
+<div class="mt-24 pt-8 border-t border-primary/10 flex justify-between items-center opacity-60">
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded flex items-center justify-center border border-primary/20">
+<span class="font-display font-bold text-primary text-xl">文</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-gray-600 uppercase tracking-widest">System Status</p>
+<div class="flex items-center gap-2 justify-end mt-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full shadow-[0_0_5px_rgba(34,197,94,0.5)]"></span>
+<p class="text-sm text-gray-500">Operational</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Abstract Elements to reinforce "Ink" theme -->
+<div aria-hidden="true" class="fixed top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none z-0"></div>
+<div aria-hidden="true" class="fixed bottom-0 left-0 w-full h-64 bg-gradient-to-t from-background-dark to-transparent pointer-events-none z-0"></div>
+</body></html>

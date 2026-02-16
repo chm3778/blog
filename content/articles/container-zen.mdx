@@ -1,0 +1,47 @@
+---
+title: "容器的禅意：Docker 部署的极简哲学"
+description: "当代码被封印在容器之中，它便获得了一种超越环境的自由。"
+date: 2024-07-18
+tags: ["Docker", "部署", "DevOps"]
+featured: false
+---
+
+容器化技术的出现，解决了软件工程中一个古老的难题："在我的机器上可以运行"。Docker 将应用及其依赖封装在一个标准化的单元中，使得部署变得如同搬运一个密封的箱子。
+
+## 一个 Dockerfile 的诗意
+
+最好的 Dockerfile 如同一首精简的俳句——每一行都有其存在的必要：
+
+```dockerfile
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+EXPOSE 80
+```
+
+短短几行，便完成了从源码到可部署产物的完整蜕变。
+
+## 编排的艺术
+
+当多个容器需要协同工作时，Docker Compose 就像一位指挥家：
+
+```yaml
+services:
+  app:
+    build: .
+    ports: ["3000:3000"]
+    depends_on: [db, cache]
+  db:
+    image: postgres:16-alpine
+    volumes: [pgdata:/var/lib/postgresql/data]
+  cache:
+    image: redis:7-alpine
+```
+
+> 真正的自由，来自于对约束的深刻理解。

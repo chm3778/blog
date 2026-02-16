@@ -1,0 +1,86 @@
+---
+import {
+  Search,
+  Sun,
+  Moon,
+  ArrowRight,
+  Terminal,
+  LineChart,
+  Building2,
+  Braces,
+  Globe,
+  Server,
+  Code2,
+  Palette,
+  Atom,
+  Sparkles,
+  FileText,
+  Camera,
+  Calculator,
+  Cpu,
+  Copy,
+  Check,
+  WrapText,
+  Hash,
+  Menu,
+} from "lucide-static";
+import type { AppIconName } from "../../lib/icons";
+
+interface Props {
+  name: AppIconName;
+  size?: number;
+  strokeWidth?: number;
+  class?: string;
+  title?: string;
+}
+
+const {
+  name,
+  size = 18,
+  strokeWidth = 1.8,
+  class: className = "",
+  title,
+} = Astro.props;
+
+const ICONS: Record<AppIconName, string> = {
+  Search,
+  Sun,
+  Moon,
+  ArrowRight,
+  Terminal,
+  LineChart,
+  Building2,
+  Braces,
+  Globe,
+  Server,
+  Code2,
+  Palette,
+  Atom,
+  Sparkles,
+  FileText,
+  Camera,
+  Calculator,
+  Cpu,
+  Copy,
+  Check,
+  WrapText,
+  Hash,
+  Menu,
+};
+
+let svg = ICONS[name]
+  .replace(/width="[^"]+"/, `width="${size}"`)
+  .replace(/height="[^"]+"/, `height="${size}"`)
+  .replace(/stroke-width="[^"]+"/, `stroke-width="${strokeWidth}"`);
+
+const mergedClass = ["lucide-icon", className].filter(Boolean).join(" ");
+svg = svg.replace(/class="[^"]+"/, `class="${mergedClass}"`);
+
+if (title) {
+  svg = svg.replace("<svg", `<svg role=\"img\" aria-label=\"${title}\"`);
+} else {
+  svg = svg.replace("<svg", "<svg aria-hidden=\"true\"");
+}
+---
+
+<Fragment set:html={svg} />
