@@ -27,10 +27,18 @@ body {
   font-family: var(--font-serif);
   background-color: var(--surface);
   background-image:
-    radial-gradient(color-mix(in oklch, var(--text-muted), transparent 92%) 0.5px, transparent 0.5px),
-    radial-gradient(color-mix(in oklch, var(--text-muted), transparent 92%) 0.5px, var(--surface) 0.5px);
+    radial-gradient(
+      color-mix(in oklch, var(--text-muted), transparent 92%) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(
+      color-mix(in oklch, var(--text-muted), transparent 92%) 0.5px,
+      var(--surface) 0.5px
+    );
   background-size: 20px 20px;
-  background-position: 0 0, 10px 10px;
+  background-position:
+    0 0,
+    10px 10px;
   color: var(--text-primary);
   transition: none;
 }
@@ -115,7 +123,11 @@ html[data-theme-ready="true"] body {
   --tw-prose-links: var(--color-brand-500);
   --tw-prose-code: var(--color-text-primary);
   --tw-prose-quotes: var(--color-text-secondary);
-  --tw-prose-quote-borders: color-mix(in oklch, var(--brand-500), transparent 45%);
+  --tw-prose-quote-borders: color-mix(
+    in oklch,
+    var(--brand-500),
+    transparent 45%
+  );
 }
 
 .dark .prose {
@@ -124,7 +136,11 @@ html[data-theme-ready="true"] body {
   --tw-prose-links: color-mix(in oklch, var(--color-brand-400), white 10%);
   --tw-prose-code: var(--color-dark-text-primary);
   --tw-prose-quotes: var(--color-dark-text-secondary);
-  --tw-prose-quote-borders: color-mix(in oklch, var(--color-brand-500), transparent 35%);
+  --tw-prose-quote-borders: color-mix(
+    in oklch,
+    var(--color-brand-500),
+    transparent 35%
+  );
 }
 
 .article-prose {
@@ -155,7 +171,11 @@ html[data-theme-ready="true"] body {
   a {
     color: var(--color-brand-500);
     text-underline-offset: 4px;
-    text-decoration-color: color-mix(in oklch, var(--brand-500), transparent 60%);
+    text-decoration-color: color-mix(
+      in oklch,
+      var(--brand-500),
+      transparent 60%
+    );
   }
 
   code:not(pre code) {
@@ -181,13 +201,35 @@ html[data-theme-ready="true"] body {
     backdrop-filter: none;
   }
 
-  blockquote {
-    border-left-color: color-mix(in oklch, var(--brand-500), transparent 30%);
-    background-color: color-mix(in oklch, var(--surface-alt), transparent 30%);
-    border-radius: 0 0.5rem 0.5rem 0;
-    padding: 0.5rem 0 0.5rem 1.25rem;
-    font-style: normal;
+    blockquote {
     margin: var(--spacing-lg) 0;
+    padding: 0.75rem 0 0.75rem 1.25rem;
+    border-left: 3px solid color-mix(in oklch, var(--brand-500), transparent 50%);
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    font-style: normal;
+    font-size: 1.1em;
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+
+    > p {
+      margin: 0 !important;
+    }
+
+    strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      font-style: normal;
+    }
   }
 
   img {
@@ -205,8 +247,14 @@ html[data-theme-ready="true"] body {
   border: 1px solid color-mix(in oklch, var(--color-border), transparent 8%);
   border-radius: 0.4rem;
   overflow: hidden;
-  background-color: color-mix(in oklch, var(--color-surface-elevated), transparent 3%);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1);
+  background-color: color-mix(
+    in oklch,
+    var(--color-surface-elevated),
+    transparent 3%
+  );
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.05),
+    0 1px 2px rgb(0 0 0 / 0.1);
   margin: var(--spacing-lg) 0;
   position: relative;
 }
@@ -216,9 +264,14 @@ html[data-theme-ready="true"] body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border-bottom: 1px solid color-mix(in oklch, var(--color-border), transparent 12%);
+  border-bottom: 1px solid
+    color-mix(in oklch, var(--color-border), transparent 12%);
   padding: 0.45rem 0.75rem;
-  background-color: color-mix(in oklch, var(--color-surface-alt), transparent 12%);
+  background-color: color-mix(
+    in oklch,
+    var(--color-surface-alt),
+    transparent 12%
+  );
 }
 
 .article-prose .code-toolbar-meta {
@@ -297,8 +350,13 @@ html[data-theme-ready="true"] body {
   padding: 0.85rem 0.95rem;
   border-radius: 0;
   border: 0;
-  border-left: 3px solid color-mix(in oklch, var(--color-text-muted), transparent 18%);
-  background-color: color-mix(in oklch, var(--paper-darker), transparent 25%) !important;
+  border-left: 3px solid
+    color-mix(in oklch, var(--color-text-muted), transparent 18%);
+  background-color: color-mix(
+    in oklch,
+    var(--paper-darker),
+    transparent 25%
+  ) !important;
 }
 
 .article-prose .code-shell pre.astro-code code,
@@ -335,25 +393,56 @@ html[data-theme-ready="true"] body {
   }
 
   code:not(pre code) {
-    background-color: color-mix(in oklch, var(--color-dark-surface-alt), transparent 4%);
-    border-color: color-mix(in oklch, var(--color-dark-border), transparent 18%);
+    background-color: color-mix(
+      in oklch,
+      var(--color-dark-surface-alt),
+      transparent 4%
+    );
+    border-color: color-mix(
+      in oklch,
+      var(--color-dark-border),
+      transparent 18%
+    );
   }
 
   blockquote {
-    background-color: color-mix(in oklch, var(--color-dark-surface-alt), transparent 25%);
+    border-left-color: color-mix(in oklch, var(--color-brand-400), transparent 50%);
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-dark-text-secondary);
+
+    strong {
+      color: var(--color-dark-text-primary);
+    }
+
+    cite {
+      color: var(--color-dark-text-muted);
+    }
   }
 }
 
 .dark .article-prose .code-shell,
 .dark .article-prose .code-shell-dark {
   border-color: color-mix(in oklch, var(--color-dark-border), transparent 4%);
-  background-color: color-mix(in oklch, var(--color-dark-surface-elevated), transparent 10%);
+  background-color: color-mix(
+    in oklch,
+    var(--color-dark-surface-elevated),
+    transparent 10%
+  );
   box-shadow: 0 8px 18px rgb(0 0 0 / 0.28);
 }
 
 .dark .article-prose .code-toolbar {
-  border-bottom-color: color-mix(in oklch, var(--color-dark-border), transparent 5%);
-  background-color: color-mix(in oklch, var(--color-dark-surface-alt), transparent 12%);
+  border-bottom-color: color-mix(
+    in oklch,
+    var(--color-dark-border),
+    transparent 5%
+  );
+  background-color: color-mix(
+    in oklch,
+    var(--color-dark-surface-alt),
+    transparent 12%
+  );
 }
 
 .dark .article-prose .code-toolbar-meta {
@@ -368,7 +457,11 @@ html[data-theme-ready="true"] body {
 .dark .article-prose .code-toolbar button:hover {
   color: var(--color-dark-text-primary);
   border-color: var(--color-dark-border);
-  background-color: color-mix(in oklch, var(--color-dark-surface), transparent 10%);
+  background-color: color-mix(
+    in oklch,
+    var(--color-dark-surface),
+    transparent 10%
+  );
 }
 
 .dark .article-prose .code-toolbar button[data-state="done"] {
@@ -404,7 +497,9 @@ html[data-theme-ready="true"] body {
 }
 
 @keyframes rotate-border {
-  to { --border-angle: 360deg; }
+  to {
+    --border-angle: 360deg;
+  }
 }
 
 .dark .card-paper:hover,
@@ -412,7 +507,12 @@ html[data-theme-ready="true"] body {
   border-color: transparent;
   background-image:
     linear-gradient(var(--surface-elevated), var(--surface-elevated)),
-    conic-gradient(from var(--border-angle), var(--brand-500), color-mix(in oklch, var(--gold-muted), transparent 40%), var(--brand-500));
+    conic-gradient(
+      from var(--border-angle),
+      var(--brand-500),
+      color-mix(in oklch, var(--gold-muted), transparent 40%),
+      var(--brand-500)
+    );
   background-origin: border-box;
   background-clip: padding-box, border-box;
   animation: rotate-border 4s linear infinite;
@@ -421,8 +521,12 @@ html[data-theme-ready="true"] body {
 /* ─── Dark Mode: Stardust Background ─── */
 
 @keyframes stardust-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(-200px); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-200px);
+  }
 }
 
 .dark body {
@@ -431,18 +535,43 @@ html[data-theme-ready="true"] body {
 }
 
 .dark body::after {
-  content: '';
+  content: "";
   position: fixed;
   inset: -200px 0 0 0;
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(1px 1px at 10% 20%, color-mix(in oklch, var(--brand-500), transparent 72%) 50%, transparent 50%),
-    radial-gradient(1px 1px at 40% 60%, color-mix(in oklch, var(--gold-muted), transparent 65%) 50%, transparent 50%),
-    radial-gradient(0.8px 0.8px at 75% 35%, color-mix(in oklch, var(--text-muted), transparent 55%) 50%, transparent 50%),
-    radial-gradient(1.2px 1.2px at 55% 80%, color-mix(in oklch, var(--brand-500), transparent 78%) 50%, transparent 50%),
-    radial-gradient(0.6px 0.6px at 85% 15%, color-mix(in oklch, var(--gold-muted), transparent 70%) 50%, transparent 50%);
-  background-size: 200px 200px, 180px 180px, 160px 160px, 220px 220px, 140px 140px;
+    radial-gradient(
+      1px 1px at 10% 20%,
+      color-mix(in oklch, var(--brand-500), transparent 72%) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      1px 1px at 40% 60%,
+      color-mix(in oklch, var(--gold-muted), transparent 65%) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      0.8px 0.8px at 75% 35%,
+      color-mix(in oklch, var(--text-muted), transparent 55%) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      1.2px 1.2px at 55% 80%,
+      color-mix(in oklch, var(--brand-500), transparent 78%) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      0.6px 0.6px at 85% 15%,
+      color-mix(in oklch, var(--gold-muted), transparent 70%) 50%,
+      transparent 50%
+    );
+  background-size:
+    200px 200px,
+    180px 180px,
+    160px 160px,
+    220px 220px,
+    140px 140px;
   will-change: transform;
   animation: stardust-drift 60s linear infinite;
 }
@@ -450,8 +579,13 @@ html[data-theme-ready="true"] body {
 /* ─── Dark Mode: Code Block Glow Pulse ─── */
 
 @keyframes code-glow-pulse {
-  0%, 100% { border-left-color: color-mix(in oklch, var(--brand-500), transparent 40%); }
-  50% { border-left-color: color-mix(in oklch, var(--brand-500), transparent 15%); }
+  0%,
+  100% {
+    border-left-color: color-mix(in oklch, var(--brand-500), transparent 40%);
+  }
+  50% {
+    border-left-color: color-mix(in oklch, var(--brand-500), transparent 15%);
+  }
 }
 
 .dark .article-prose .code-shell pre.astro-code,
@@ -485,8 +619,12 @@ html[data-theme-ready="true"] body {
 /* ─── SVG Brush Stroke Animation ─── */
 
 @keyframes brush-draw {
-  from { stroke-dashoffset: var(--stroke-length, 300); }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: var(--stroke-length, 300);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .brush-stroke {
