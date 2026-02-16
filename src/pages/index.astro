@@ -10,6 +10,7 @@ import { buildTagStats, getPrimaryTag } from "../lib/tags";
 import HeroShader from "../components/react/HeroShader";
 import TiltCard from "../components/react/TiltCard";
 import type { AppIconName } from "../lib/icons";
+import { withBase } from "../lib/url";
 
 const indexEntry = await getEntry("indexPage", "main");
 const pg = indexEntry!.data;
@@ -90,7 +91,7 @@ const featuredProjects = projectEntries.slice(0, 3).map((e) => e.data);
 
         <ScrollReveal type="fade-up" delay={300}>
           <a
-            href={heroPost ? `/articles/${heroPost.id.replace(/\.mdx?$/, "")}` : "/archive"}
+            href={heroPost ? withBase(`/articles/${heroPost.id.replace(/\.mdx?$/, "")}`) : withBase("/archive")}
             class="btn-seal mt-8 px-5 py-2 text-xs font-semibold font-sans tracking-[0.16em]"
           >
             {pg.hero.cta}
@@ -113,9 +114,9 @@ const featuredProjects = projectEntries.slice(0, 3).map((e) => e.data);
       <div class="mb-8 flex items-end justify-between border-b border-border/70 pb-3 dark:border-dark-border/70">
         <h2 class="text-4xl font-serif text-text-primary dark:text-dark-text-primary">{pg.recentPosts.title}</h2>
         <div class="flex gap-4 text-[11px] font-sans tracking-[0.14em] text-text-secondary dark:text-dark-text-secondary">
-          <a href="/archive" class="text-brand-600 dark:text-brand-400">{pg.recentPosts.allLink}</a>
+          <a href={withBase("/archive")} class="text-brand-600 dark:text-brand-400">{pg.recentPosts.allLink}</a>
           {topTags.map((tag) => (
-            <a href={`/archive?tag=${encodeURIComponent(tag.tag)}`} class="nav-catalog hover:text-text-primary dark:hover:text-dark-text-primary">
+            <a href={withBase(`/archive?tag=${encodeURIComponent(tag.tag)}`)} class="nav-catalog hover:text-text-primary dark:hover:text-dark-text-primary">
               {tag.tag}
             </a>
           ))}
@@ -126,7 +127,7 @@ const featuredProjects = projectEntries.slice(0, 3).map((e) => e.data);
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.36fr_0.64fr_0.3fr]">
       <div class="space-y-6">
         {leftPosts.map((post, index) => {
-          const href = `/articles/${post.id.replace(/\.mdx?$/, "")}`;
+          const href = withBase(`/articles/${post.id.replace(/\.mdx?$/, "")}`);
           return (
             <ScrollReveal type="stagger" staggerIndex={index}>
               <article class="border-b border-border/50 pb-5 dark:border-dark-border/50">
@@ -153,7 +154,7 @@ const featuredProjects = projectEntries.slice(0, 3).map((e) => e.data);
 
       <div class="space-y-7 border-r border-border/70 pr-0 lg:pr-8 dark:border-dark-border/70">
         {centerPosts.map((post, index) => {
-          const href = `/articles/${post.id.replace(/\.mdx?$/, "")}`;
+          const href = withBase(`/articles/${post.id.replace(/\.mdx?$/, "")}`);
           return (
             <ScrollReveal type="stagger" staggerIndex={index}>
               <article class="border-b border-border/50 pb-6 dark:border-dark-border/50">
@@ -202,7 +203,7 @@ const featuredProjects = projectEntries.slice(0, 3).map((e) => e.data);
         </ScrollReveal>
 
         {sidePosts.map((post, index) => {
-          const href = `/articles/${post.id.replace(/\.mdx?$/, "")}`;
+          const href = withBase(`/articles/${post.id.replace(/\.mdx?$/, "")}`);
           return (
             <ScrollReveal type="stagger" staggerIndex={index + 2}>
               <article class="group">
@@ -238,7 +239,7 @@ const featuredProjects = projectEntries.slice(0, 3).map((e) => e.data);
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
       {featuredProjects.map((project, index) => (
         <ScrollReveal type="stagger" staggerIndex={index}>
-          <TiltCard client:visible href="/projects" className="card-paper min-h-36 p-3 transition-transform hover:-translate-y-0.5">
+          <TiltCard client:visible href={withBase("/projects")} className="card-paper min-h-36 p-3 transition-transform hover:-translate-y-0.5">
             <div class="mb-2 flex items-center justify-between">
               <span class="tag-catalog">{project.tags[0]}</span>
               <Icon name={project.icon as AppIconName} size={14} class="text-text-muted" />

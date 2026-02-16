@@ -4,6 +4,7 @@ import TopNav from "../../components/TopNav.astro";
 import SearchModal from "../../components/react/SearchModal";
 import { getCollection, getEntry, render } from "astro:content";
 import { dedupeTags, getPrimaryTag } from "../../lib/tags";
+import { withBase } from "../../lib/url";
 
 const siteEntry = await getEntry("site", "main");
 const siteData = siteEntry!.data;
@@ -46,7 +47,7 @@ const primaryTag = getPrimaryTag(tags);
     <header class="mx-auto max-w-4xl mb-12 text-center">
       <div class="mb-6 flex items-center justify-center gap-3">
         <a
-          href={`/archive?tag=${encodeURIComponent(primaryTag)}`}
+          href={withBase(`/archive?tag=${encodeURIComponent(primaryTag)}`)}
           class="tag-live"
         >
           {primaryTag}
@@ -66,7 +67,7 @@ const primaryTag = getPrimaryTag(tags);
         <div class="mt-6 flex flex-wrap justify-center gap-2">
           {tags.map((tag) => (
             <a
-              href={`/archive?tag=${encodeURIComponent(tag)}`}
+              href={withBase(`/archive?tag=${encodeURIComponent(tag)}`)}
               class="tag-catalog hover:text-brand-600"
             >
               #{tag}

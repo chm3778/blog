@@ -2,6 +2,7 @@
 import Magnetic from "./react/Magnetic";
 import Icon from "./ui/Icon.astro";
 import { getEntry } from "astro:content";
+import { withBase, stripBase } from "../lib/url";
 
 const siteEntry = await getEntry("site", "main");
 const siteData = siteEntry!.data;
@@ -28,7 +29,7 @@ const {
   sticky = true,
 } = Astro.props;
 
-const pathname = Astro.url.pathname;
+const pathname = stripBase(Astro.url.pathname);
 
 const navLinks = siteData.nav;
 
@@ -43,7 +44,7 @@ const brand = brandMap[brandMode];
 
 <header class:list={["ui-topbar z-40", sticky ? "sticky top-0" : "relative"]} style="view-transition-name: nav-bar">
   <div class="mx-auto flex h-[74px] w-full max-w-[var(--container-max-width)] items-center justify-between px-4 sm:px-6 lg:px-8">
-    <a href="/" class="inline-flex min-h-11 items-center gap-3 rounded-sm px-1 transition-colors hover:text-brand-600">
+    <a href={withBase("/")} class="inline-flex min-h-11 items-center gap-3 rounded-sm px-1 transition-colors hover:text-brand-600">
       {brandMode === "literary" && (
         <>
           <span class="ui-panel flex h-8 w-8 items-center justify-center border-brand-500/45 bg-brand-500/10 text-xs font-semibold font-serif text-brand-600">
@@ -79,7 +80,7 @@ const brand = brandMap[brandMode];
         return (
           <Magnetic client:idle strength={0.2} className="relative inline-flex items-center">
             <a
-              href={link.href}
+              href={withBase(link.href)}
               class:list={[
                 "nav-catalog group relative inline-flex min-h-11 items-center px-1 text-xs font-sans tracking-[0.18em] uppercase",
                 isActive
@@ -128,7 +129,7 @@ const brand = brandMap[brandMode];
 
       {showRss && (
         <a
-          href="/rss.xml"
+          href={withBase("/rss.xml")}
           class="btn-outline hidden min-h-11 rounded-md px-3 text-[10px] font-mono tracking-[0.12em] sm:inline-flex"
         >
           RSS订阅
@@ -154,7 +155,7 @@ const brand = brandMap[brandMode];
           const isActive = activeKey === link.key;
           return (
             <a
-              href={link.href}
+              href={withBase(link.href)}
               class:list={[
                 "nav-catalog inline-flex min-h-11 items-center rounded-md px-2 text-xs font-sans tracking-[0.14em]",
                 isActive

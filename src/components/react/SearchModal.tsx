@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import AppIcon from "./AppIcon";
 import { dedupeTags, getPrimaryTag, matchByTagQuery } from "../../lib/tags";
+import { withBase } from "../../lib/url";
 
 interface SearchItem {
   title: string;
@@ -19,7 +20,7 @@ export default function SearchModal() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch("/search-index.json")
+    fetch(withBase("/search-index.json"))
       .then((res) => res.json())
       .then((data: SearchItem[]) => setAllPosts(data))
       .catch(() => {});
@@ -135,7 +136,7 @@ export default function SearchModal() {
               {results.map((item, index) => (
                 <motion.a
                   key={item.slug}
-                  href={`/articles/${item.slug}`}
+                  href={withBase(`/articles/${item.slug}`)}
                   className="nav-catalog flex flex-col gap-1 border-b border-border-subtle px-5 py-3 transition-colors hover:bg-surface-alt/45 focus-visible:bg-surface-alt/45 dark:border-dark-border-subtle dark:hover:bg-dark-surface-alt/45 dark:focus-visible:bg-dark-surface-alt/45 last:border-b-0"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
